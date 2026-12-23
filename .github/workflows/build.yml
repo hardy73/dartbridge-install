@@ -41,16 +41,26 @@ jobs:
   mac:
     needs: check
     if: needs.check.outputs.build == 'true'
-    strategy: {fail-fast: false, matrix: {include: [{os: macos-latest, arch: arm64}, {os: macos-15-intel, arch: x86_64}]}}
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: mac/build.sh ${{ matrix.arch }} out
+      - run: mac/build.sh arm64 out && mac/build.sh x86_64 out
       - name: Test
         run: bash mac/test.sh out
       - uses: actions/upload-artifact@v4
-        with: {name: "mac-${{ matrix.arch }}", path: out/*.tar.gz}
+        with: {name: mac, path: out/*.tar.gz}
+
+  # Intel-Macs sind bei GitHub knapp: prüft mit, hält die Veröffentlichung aber nicht auf
+  mac-intel-test:
+    needs: mac
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: mac, path: out}
+      - run: bash mac/test.sh out
 
   linux:
     needs: check
