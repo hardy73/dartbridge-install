@@ -9,6 +9,23 @@ let home = FileManager.default.homeDirectoryForCurrentUser
 let root = home.appendingPathComponent("Library/Application Support/DartBridge/app")
 let agent = home.appendingPathComponent("Library/LaunchAgents/de.dartbridge.app.plist")
 
+// DartBridge-Zeichen für die Menüleiste (Raster 64x64 wie logo.svg); als Vorlage färbt macOS es hell/dunkel ein
+func logo() -> NSImage {
+    let img = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
+        let k = NSAffineTransform(); k.translateX(by: 1, yBy: 1); k.scale(by: 0.25); k.concat()
+        NSColor.black.set()
+        NSBezierPath(roundedRect: NSRect(x: 8, y: 8, width: 9, height: 48), xRadius: 1.5, yRadius: 1.5).fill()
+        let b = NSBezierPath(); b.lineWidth = 9
+        b.move(to: NSPoint(x: 23, y: 12.5)); b.line(to: NSPoint(x: 30, y: 12.5))
+        b.appendArc(withCenter: NSPoint(x: 30, y: 32), radius: 19.5, startAngle: -90, endAngle: 90)
+        b.line(to: NSPoint(x: 23, y: 51.5)); b.stroke()
+        NSBezierPath(ovalIn: NSRect(x: 24.5, y: 26.5, width: 11, height: 11)).fill()
+        return true
+    }
+    img.isTemplate = true; img.accessibilityDescription = "DartBridge"
+    return img
+}
+
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var item: NSStatusItem!
     let status = NSMenuItem(title: "", action: nil, keyEquivalent: "")
@@ -19,8 +36,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ n: Notification) {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let img = NSImage(systemSymbolName: "target", accessibilityDescription: "DartBridge") { img.isTemplate = true; item.button?.image = img }
-        else { item.button?.title = "DB" }
+        item.button?.image = logo()
         let m = NSMenu(); m.delegate = self
         m.addItem(status)
         m.addItem(.separator())

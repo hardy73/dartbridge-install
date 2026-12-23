@@ -14,6 +14,8 @@ Check ($base -eq "$D\python") "nutzt das mitgelieferte Python ($base)"
 & "$D\.venv\Scripts\python.exe" -c "import aiohttp, bleak, bless, pynput.keyboard, win32api"; Check ($LASTEXITCODE -eq 0) "Pakete laden"
 Check (Test-Path "$([Environment]::GetFolderPath('Startup'))\DartBridge.lnk") "Autostart angelegt"
 Check (Test-Path "$([Environment]::GetFolderPath('Desktop'))\DartBridge.lnk") "Desktop-Symbol angelegt"
+$ic = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\DartBridge.lnk").IconLocation
+Check ($ic -like "$D\DartBridge.ico*" -and (Get-FileHash "$D\DartBridge.ico").Hash -eq (Get-FileHash "$PSScriptRoot\dartbridge.ico").Hash) "Desktop-Symbol nutzt das neue Icon"
 Check (Get-NetFirewallRule -DisplayName "DartBridge (3190)") "Firewall-Regel angelegt"
 StartDB
 & "$D\.venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r "$D\requirements.txt" | Out-Host; Check ($LASTEXITCODE -eq 0) "pip für spätere Updates läuft"

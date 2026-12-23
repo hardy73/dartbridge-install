@@ -20,7 +20,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#Out}
 OutputBaseFilename=DartBridge-Setup
 SetupIconFile=dartbridge.ico
-UninstallDisplayIcon={app}\windows\dartbridge.ico
+UninstallDisplayIcon={app}\DartBridge.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -64,17 +64,20 @@ Type: files; Name: "{userprograms}\DartBridge\*.lnk"
 
 [Files]
 Source: "{#W}\app\dartbridge\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+; eigener Name: Windows merkt sich Symbole je Datei und zeigte sonst weiter das alte
+Source: "dartbridge.ico"; DestDir: "{app}"; DestName: "DartBridge.ico"; Flags: ignoreversion
+Source: "dartbridge.ico"; DestDir: "{app}\windows"; Flags: ignoreversion
 Source: "{#W}\python\*"; DestDir: "{app}\python"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{userprograms}\DartBridge\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"; Flags: runminimized
-Name: "{userprograms}\DartBridge\{cm:LStop}"; Filename: "{#Ps}"; Parameters: "{#PsArgs}stop.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"; Flags: runminimized
-Name: "{userprograms}\DartBridge\{cm:LCon}"; Filename: "{app}\windows\Konsole.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"
-Name: "{userprograms}\DartBridge\{cm:LBt}"; Filename: "{app}\windows\Bluetooth-Freigabe.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"
-Name: "{userprograms}\DartBridge\{cm:LTest}"; Filename: "{app}\windows\Bluetooth-Test.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"
+Name: "{userprograms}\DartBridge\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"; Flags: runminimized
+Name: "{userprograms}\DartBridge\{cm:LStop}"; Filename: "{#Ps}"; Parameters: "{#PsArgs}stop.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"; Flags: runminimized
+Name: "{userprograms}\DartBridge\{cm:LCon}"; Filename: "{app}\windows\Konsole.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"
+Name: "{userprograms}\DartBridge\{cm:LBt}"; Filename: "{app}\windows\Bluetooth-Freigabe.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"
+Name: "{userprograms}\DartBridge\{cm:LTest}"; Filename: "{app}\windows\Bluetooth-Test.cmd"; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"
 Name: "{userprograms}\DartBridge\{cm:LUn}"; Filename: "{uninstallexe}"
-Name: "{userdesktop}\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"; Flags: runminimized
-Name: "{userstartup}\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"" -NoBrowser"; WorkingDir: "{app}"; IconFilename: "{app}\windows\dartbridge.ico"; Flags: runminimized; Tasks: autostart
+Name: "{userdesktop}\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"; Flags: runminimized
+Name: "{userstartup}\DartBridge"; Filename: "{#Ps}"; Parameters: "{#PsArgs}start.ps1"" -NoBrowser"; WorkingDir: "{app}"; IconFilename: "{app}\DartBridge.ico"; Flags: runminimized; Tasks: autostart
 
 [Run]
 Filename: "{cmd}"; Parameters: "/c netsh advfirewall firewall delete rule name=""DartBridge (3190)"" & netsh advfirewall firewall add rule name=""DartBridge (3190)"" dir=in action=allow protocol=TCP localport=3190 profile=private"; \

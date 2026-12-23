@@ -8,8 +8,8 @@ swiftc -O -target "$ARCH-apple-macos12" mac/DartBridge.swift -o "$A/Contents/Mac
 sed "s/__VERSION__/$(cat VERSION)/" mac/Info.plist > "$A/Contents/Info.plist"; plutil -lint "$A/Contents/Info.plist"
 mkdir "$W/DartBridge.iconset"
 for s in 16 32 128 256 512; do
-  sips -z $s $s assets/icon-512.png --out "$W/DartBridge.iconset/icon_${s}x${s}.png" >/dev/null
-  if [ $s != 512 ]; then sips -z $((s*2)) $((s*2)) assets/icon-512.png --out "$W/DartBridge.iconset/icon_${s}x${s}@2x.png" >/dev/null; fi
+  sips -z $s $s assets/icon-mac-1024.png --out "$W/DartBridge.iconset/icon_${s}x${s}.png" >/dev/null
+  sips -z $((s*2)) $((s*2)) assets/icon-mac-1024.png --out "$W/DartBridge.iconset/icon_${s}x${s}@2x.png" >/dev/null
 done
 iconutil -c icns "$W/DartBridge.iconset" -o "$A/Contents/Resources/DartBridge.icns"
 codesign --force -s - "$A"; codesign --verify --strict "$A"
