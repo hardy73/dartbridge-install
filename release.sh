@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Veröffentlicht die Dateien aus out/:  release.sh windows <Version>  |  release.sh mac <Kennung der Quellen>
+# Veröffentlicht die Dateien aus out/:  release.sh windows|usb <Version>  |  release.sh mac <Kennung der Quellen>
 set -euo pipefail
 README="[Anleitung / Instructions](https://github.com/hardy73/dartbridge-install#readme)"
 (cd out; sha256sum DartBridge-* > "SHA256SUMS-$1"; cat "SHA256SUMS-$1")
-if [ "$1" = windows ]; then
+if [ "$1" != mac ]; then
   TAG="v$2"
   gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --latest --target "$GITHUB_SHA" -t "DartBridge $2" \
     -n "Windows: **DartBridge-Setup.exe** · Linux / Raspberry Pi / Mac: $README"

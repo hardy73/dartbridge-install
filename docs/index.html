@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartBridge auf Stick und Dial installieren</title>
+<meta name="description" content="DartBridge im Browser per USB auf den Stick oder das Dial installieren. / Install DartBridge on the Stick or Dial via USB in your browser.">
+<link rel="icon" href="favicon.ico"><link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+  :root { --bg:#101214; --card:#1a1d21; --line:#2a2f35; --text:#e8eaed; --mute:#9aa3ac; --acc:#2fbf71; --red:#ff8a80; --warn:#f0b44c }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text) }
+  header,main,footer { max-width:680px; margin:auto; padding:16px }
+  header { display:flex; align-items:center; gap:12px }
+  header b { font-size:20px } header select { margin-left:auto }
+  h1 { font-size:22px; margin:8px 0 4px } h2 { font-size:17px; margin:0 0 10px }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0 }
+  .mute { color:var(--mute); font-size:14px } .err { color:var(--red) } a { color:var(--acc) }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+  .cards label { border:2px solid var(--line); border-radius:10px; padding:12px; cursor:pointer; display:block }
+  .cards label:has(input:checked) { border-color:var(--acc) } .cards label:has(input:focus-visible) { outline:2px solid var(--text); outline-offset:2px }
+  .cards input { position:absolute; opacity:0 } .cards b { display:block }
+  ol { margin:0; padding-left:22px } li { margin:4px 0 }
+  button,select { font:inherit; color:var(--text); background:#2a2f35; border:1px solid var(--line); border-radius:8px; padding:8px 12px; cursor:pointer }
+  button.go { width:100%; background:var(--acc); color:#08130c; font-weight:600; padding:14px; border:0; margin-top:4px } button:disabled { opacity:.5; cursor:default }
+  #done,#fail,#work,#logbox { margin-top:14px }
+  progress { width:100%; height:14px; accent-color:var(--acc) } pre { white-space:pre-wrap; word-break:break-word; font-size:12px; color:var(--mute); max-height:240px; overflow:auto }
+  @media (max-width:480px) { .cards { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header><img src="logo.svg" width="36" height="36" alt=""><b>DartBridge</b>
+  <select id="lang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<main>
+  <h1 data-t="title"></h1><p class="mute" id="ver" data-t="loading"></p>
+  <section id="nosup" hidden><b data-t="nosup"></b><p class="mute" data-t="nosup2" style="margin-bottom:0"></p></section>
+  <section><h2 data-t="s1"></h2><div class="cards">
+    <label><input type="radio" name="dev" value="stick" checked><b>Stick</b><span class="mute">Waveshare ESP32-S3-LCD-1.47</span></label>
+    <label><input type="radio" name="dev" value="dial"><b>Dial</b><span class="mute">OpenNextion ONX2424G013</span></label></div></section>
+  <section><h2 data-t="s2"></h2><div class="cards">
+    <label><input type="radio" name="mode" value="new" checked><b data-t="mnew"></b><span class="mute" data-t="mnew2"></span></label>
+    <label><input type="radio" name="mode" value="keep"><b data-t="mkeep"></b><span class="mute" data-t="mkeep2"></span></label></div></section>
+  <section><h2 data-t="s3"></h2><ol><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li></ol></section>
+  <section id="run"><button class="go" id="go" data-t="go" disabled></button>
+    <div id="work" hidden><p id="msg" aria-live="polite"></p><progress id="bar" max="100" value="0"></progress></div>
+    <div id="done" hidden><h2 data-t="ok"></h2><ol><li data-t="o1"></li><li data-t="o2"></li><li data-t="o3" class="newonly"></li><li data-t="o4"></li></ol></div>
+    <div id="fail" hidden><p class="err" id="why"></p></div>
+    <details id="logbox" hidden><summary class="mute" data-t="log"></summary><pre id="log"></pre></details></section>
+</main>
+<footer class="mute"><span data-t="other"></span> <a href="https://github.com/hardy73/dartbridge-install#readme" data-t="readme"></a><br>
+  © hardy73 · <a href="https://github.com/hardy73/dartbridge-install/blob/main/LICENSE.txt" data-t="lic"></a> ·
+  <a href="https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt" data-t="lics"></a> · esptool-js: <a href="esptool-LICENSE.txt">Apache-2.0</a></footer>
+<script type="module">
+import {ESPLoader, Transport} from "./esptool.js";
+import {md5} from "./md5.js";
+const BASE = "https://raw.githubusercontent.com/hardy73/dartbridge-updates/main/";
+const T = {
+de: {title: "DartBridge auf Stick oder Dial installieren", loading: "Suche die aktuelle Version …", ver: v => `Version ${v} (Stable)`,
+  noinfo: "Die aktuelle Version ließ sich nicht laden. Bitte Internetverbindung prüfen und die Seite neu laden.",
+  nosup: "Dieser Browser kann nicht auf USB-Geräte zugreifen.", nosup2: "Öffne diese Seite am Computer mit Chrome, Edge oder Opera. Safari sowie Handys und Tablets können das nicht.",
+  s1: "1. Welches Gerät?", s2: "2. Was möchtest du tun?", mnew: "Neu installieren", mnew2: "Fürs erste Mal. Löscht Einstellungen und WLAN.",
+  mkeep: "Aktualisieren oder reparieren", mkeep2: "Einstellungen und WLAN bleiben.", s3: "3. Gerät anschließen",
+  c1: "USB-Kabel abziehen, falls das Gerät schon angeschlossen ist.", c2: "Taste BOOT gedrückt halten und das Gerät dabei an den USB-Anschluss dieses Computers stecken.",
+  c3: "BOOT loslassen. Das Display bleibt dunkel, das ist richtig so.", go: "Verbinden und installieren",
+  dl: "Lade die Firmware …", conn: "Verbinde mit dem Gerät …", erase: "Lösche den alten Inhalt …", write: p => `Schreibe … ${p} % – bitte nicht abziehen`,
+  ok: "Fertig!", o1: "USB-Kabel abziehen und wieder anstecken, diesmal ohne BOOT.", o2: "DartBridge startet, auf dem Display erscheint etwas.",
+  o3: "Mit dem WLAN „DartBridge-XXXX“ verbinden. Die Einrichtung öffnet sich (sonst http://192.168.4.1).", o4: "Danach die Oberfläche öffnen: die Adresse steht auf dem Display, oder http://dartbridge.local.",
+  e_sync: "Keine Verbindung. Das Gerät ist nicht im Installationsmodus: abziehen, BOOT gedrückt halten, wieder anstecken, BOOT loslassen und noch einmal versuchen.",
+  e_open: "Der Anschluss ist belegt. Andere Programme und Browser-Tabs schließen, die das Gerät benutzen, Gerät neu anstecken (mit BOOT) und noch einmal versuchen.",
+  e_chip: c => `Das ist kein passendes Gerät (${c}). Nötig ist ein ESP32-S3 mit 16 MB Speicher. Es wurde nichts verändert.`,
+  e_dl: "Die Firmware ließ sich nicht vollständig laden. Bitte Internetverbindung prüfen. Am Gerät wurde nichts verändert.",
+  e_lost: "Die Verbindung ist beim Schreiben abgebrochen. Gerät mit gedrücktem BOOT neu anstecken und noch einmal installieren. Hilft das nicht, ein anderes USB-Kabel nehmen.",
+  e_none: "Kein Gerät ausgewählt. Fehlt es in der Liste: mit gedrücktem BOOT neu anstecken. Manche USB-Kabel können nur laden.",
+  log: "Technische Einzelheiten", other: "Für Windows, Linux, Mac und Raspberry Pi oder ohne Chrome:", readme: "Anleitung", lic: "Lizenz", lics: "Verwendete Bibliotheken"},
+en: {title: "Install DartBridge on Stick or Dial", loading: "Looking for the current version …", ver: v => `Version ${v} (stable)`,
+  noinfo: "Could not load the current version. Please check your internet connection and reload the page.",
+  nosup: "This browser cannot access USB devices.", nosup2: "Open this page on a computer with Chrome, Edge or Opera. Safari, phones and tablets do not support it.",
+  s1: "1. Which device?", s2: "2. What would you like to do?", mnew: "New installation", mnew2: "For the first time. Deletes settings and Wi-Fi.",
+  mkeep: "Update or repair", mkeep2: "Keeps settings and Wi-Fi.", s3: "3. Connect the device",
+  c1: "Unplug the USB cable if the device is already connected.", c2: "Hold down the BOOT button while plugging the device into a USB port of this computer.",
+  c3: "Release BOOT. The display stays dark, that is fine.", go: "Connect and install",
+  dl: "Downloading the firmware …", conn: "Connecting to the device …", erase: "Erasing the old contents …", write: p => `Writing … ${p} % – please do not unplug`,
+  ok: "Done!", o1: "Unplug the USB cable and plug it in again, this time without BOOT.", o2: "DartBridge starts and the display lights up.",
+  o3: "Connect to the Wi-Fi network “DartBridge-XXXX”. The setup page opens (otherwise http://192.168.4.1).", o4: "Then open the web interface: the address is shown on the display, or use http://dartbridge.local.",
+  e_sync: "No connection. The device is not in installation mode: unplug it, hold BOOT, plug it in again, release BOOT and try again.",
+  e_open: "The port is in use. Close other programs and browser tabs that use the device, plug it in again (with BOOT) and retry.",
+  e_chip: c => `This is not a suitable device (${c}). An ESP32-S3 with 16 MB flash is required. Nothing was changed.`,
+  e_dl: "The firmware could not be downloaded completely. Please check your internet connection. Nothing was changed on the device.",
+  e_lost: "The connection was lost while writing. Plug the device in again while holding BOOT and install once more. If that does not help, use a different USB cable.",
+  e_none: "No device selected. If it is missing from the list, plug it in again while holding BOOT. Some USB cables can only charge.",
+  log: "Technical details", other: "For Windows, Linux, Mac and Raspberry Pi, or without Chrome:", readme: "Instructions", lic: "License", lics: "Libraries used"}};
+const $ = id => document.getElementById(id);
+let L = "de", info = null, busy = false, dead = false, last = null;
+const pick = n => document.querySelector(`input[name=${n}]:checked`).value;
+const show = (id, on) => { $(id).hidden = !on; };
+function say() {                                         // Meldungen in der gewählten Sprache (neu) anzeigen
+  if (info) $("ver").textContent = T[L].ver(info.version); else if (dead) $("ver").textContent = T[L].noinfo;
+  if (last) { const [id, k, a] = last, t = T[L][k]; $(id).textContent = typeof t === "function" ? t(a) : t; }
+}
+function lang(l) {
+  L = l; document.documentElement.lang = l; $("lang").value = l; document.title = T[l].title;
+  for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[l][e.dataset.t];
+  say(); try { localStorage.setItem("lang", l); } catch (e) {}
+}
+const tell = (id, k, a) => { last = [id, k, a]; say(); };
+const log = s => { $("log").textContent += s + "\n"; };
+class Err extends Error { constructor(k, a) { super(k); this.k = k; this.a = a; } }
+
+async function file(path, size, sum) {
+  let d;
+  try { const r = await fetch(BASE + path, {cache: "no-cache"}); if (!r.ok) throw new Error(r.status); d = new Uint8Array(await r.arrayBuffer()); }
+  catch (e) { log(`${path}: ${e.message}`); throw new Err("e_dl"); }
+  const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", d))].map(x => x.toString(16).padStart(2, "0")).join("");
+  if (d.length !== size || h !== sum) { log(`${path}: Prüfsumme / checksum`); throw new Err("e_dl"); }
+  return d;
+}
+async function install() {
+  const dev = pick("dev"), fresh = pick("mode") === "new";
+  for (const e of document.querySelectorAll("input, #go")) e.disabled = true;
+  busy = true; $("log").textContent = ""; $("bar").removeAttribute("value");
+  for (const i of ["done", "fail"]) show(i, false);
+  document.querySelector(".newonly").hidden = !fresh;
+  let tr = null, writing = false;
+  try {
+    let port;
+    try { port = await navigator.serial.requestPort({filters: [{usbVendorId: 0x303A}]}); } catch (e) { log(e.message); throw new Err("e_none"); }
+    show("work", true); show("logbox", true);
+    // Erst alles laden und prüfen, dann das Gerät anfassen
+    tell("msg", "dl");
+    const p = info[dev], b = p.boot, parts = [];
+    for (const x of fresh ? [b.bootloader, b.partitions, b.boot_app0] : [b.boot_app0]) parts.push({address: x.address, data: await file(x.file, x.size, x.sha256)});
+    parts.push({address: 0x10000, data: await file(p.firmware, p.firmware_size, p.firmware_sha256)});
+    parts.push({address: 0x610000, data: await file(p.littlefs, p.littlefs_size, p.littlefs_sha256)});
+    tell("msg", "conn");
+    tr = new Transport(port, false);
+    const esp = new ESPLoader({transport: tr, baudrate: 921600, romBaudrate: 115200, terminal: {clean() {}, writeLine: log, write: log}});
+    let chip;
+    try { chip = await esp.main("no_reset"); }
+    catch (e) { log(String(e.message || e)); throw new Err(/open|lock/i.test(e.message || e) ? "e_open" : "e_sync"); }
+    const size = await esp.detectFlashSize();
+    log(`${chip}, ${size}`);
+    if (!/ESP32-S3/.test(chip) || !["16MB", "32MB"].includes(size)) throw new Err("e_chip", `${chip}, ${size}`);
+    writing = true;
+    if (fresh) { tell("msg", "erase"); await esp.eraseFlash(); }
+    const total = parts.reduce((s, x) => s + x.data.length, 0);
+    await esp.writeFlash({fileArray: parts, flashMode: "keep", flashFreq: "keep", flashSize: "keep", eraseAll: false, compress: true, calculateMD5Hash: md5,
+      reportProgress(i, w, t) {
+        const v = Math.min(99, Math.floor(100 * (parts.slice(0, i).reduce((s, x) => s + x.data.length, 0) + parts[i].data.length * w / t) / total));
+        $("bar").value = v; tell("msg", "write", v);
+      }});
+    show("work", false); show("done", true); last = null;
+  } catch (e) {
+    log(e.stack || String(e));
+    show("work", false); show("fail", true);
+    if (e instanceof Err) tell("why", e.k, e.a); else tell("why", writing ? "e_lost" : "e_sync");
+  } finally {
+    try { if (tr) await tr.disconnect(); } catch (e) { log(String(e)); }
+    busy = false; for (const e of document.querySelectorAll("input, #go")) e.disabled = false;
+  }
+}
+let l0; try { l0 = localStorage.getItem("lang"); } catch (e) {}
+lang(T[l0] ? l0 : (navigator.language || "").startsWith("de") ? "de" : "en");
+$("lang").onchange = e => lang(e.target.value);
+$("go").onclick = install;
+addEventListener("beforeunload", e => { if (busy) e.preventDefault(); });
+const can = "serial" in navigator;
+show("nosup", !can);
+try { const r = await fetch(BASE + "latest.json", {cache: "no-cache"}); info = await r.json(); if (!info.stick.boot || !info.dial.boot) { info = null; throw 0; } $("go").disabled = !can; }
+catch (e) { dead = true; }
+say();
+</script>
+</body>
+</html>

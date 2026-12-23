@@ -2,7 +2,7 @@
 # Täglich wird nachgesehen, ob es im Stable-Kanal eine neue Version gibt.
 name: Build
 on:
-  push: {branches: [main], paths-ignore: ["**.md"]}
+  push: {branches: [main], paths-ignore: ["**.md", "docs/**"]}
   workflow_dispatch:
   schedule: [{cron: "23 4 * * *"}]
 concurrency: {group: build, cancel-in-progress: true}
@@ -77,7 +77,7 @@ jobs:
       - run: bash linux-test.sh ${{ matrix.image }}
 
   release-windows:
-    needs: [check, windows, linux]
+    needs: [check, windows]
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:
@@ -86,6 +86,17 @@ jobs:
         with: {name: windows, path: out}
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: bash release.sh windows "${{ needs.check.outputs.version }}"
+
+  # Firmware für Stick und Dial zum Aufspielen per USB ohne Browser
+  usb:
+    needs: [check, release-windows]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 usb/build.py out
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash release.sh usb "${{ needs.check.outputs.version }}"
 
   release-mac:
     needs: [check, mac]
