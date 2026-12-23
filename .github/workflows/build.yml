@@ -1,0 +1,77 @@
+# Baut Windows-Setup und Mac-App, installiert alles testweise und veröffentlicht es als Release.
+# Täglich wird nachgesehen, ob es im Stable-Kanal eine neue Version gibt.
+name: Build
+on:
+  push: {branches: [main], paths-ignore: ["**.md"]}
+  workflow_dispatch:
+  schedule: [{cron: "23 4 * * *"}]
+concurrency: {group: build, cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: {version: "${{ steps.v.outputs.version }}", build: "${{ steps.v.outputs.build }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          V=$(python3 fetch-stable.py); B=true
+          if [ "${{ github.event_name }}" = schedule ] && gh release view "v$V" >/dev/null 2>&1; then B=false; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"; echo "Stable $V, bauen: $B"
+
+  windows:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: pwsh
+        run: |
+          python fetch-stable.py dartbridge.zip
+          windows/build.ps1 dartbridge.zip ${{ needs.check.outputs.version }} out
+      - name: Test
+        shell: powershell
+        run: windows/test.ps1 out\DartBridge-Setup.exe
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: out/*}
+
+  mac:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy: {fail-fast: false, matrix: {include: [{os: macos-latest, arch: arm64}, {os: macos-15-intel, arch: x86_64}]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: mac/build.sh ${{ matrix.arch }} out
+      - name: Test
+        run: bash mac/test.sh out
+      - uses: actions/upload-artifact@v4
+        with: {name: "mac-${{ matrix.arch }}", path: out/*.tar.gz}
+
+  linux:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy: {fail-fast: false, matrix: {image: ["debian:12", "ubuntu:24.04", "fedora:latest", "archlinux:latest", "opensuse/tumbleweed:latest", "opensuse/leap:15.6"]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash linux-test.sh ${{ matrix.image }}
+
+  release:
+    needs: [check, windows, mac, linux]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
+        run: |
+          cd out; sha256sum DartBridge-* > SHA256SUMS; cat SHA256SUMS; cd ..
+          if gh release view "v$V" >/dev/null 2>&1; then gh release upload "v$V" out/* --clobber
+          else gh release create "v$V" out/* --latest --target "$GITHUB_SHA" -t "DartBridge $V" -n "Windows: **DartBridge-Setup.exe** · Linux / Raspberry Pi / Mac: [Anleitung / Instructions](https://github.com/hardy73/dartbridge-install#readme)"; fi
