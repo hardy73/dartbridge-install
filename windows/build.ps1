@@ -19,7 +19,9 @@ $sig = Get-AuthenticodeSignature $py
 if ($sig.Status -ne "Valid" -or $sig.SignerCertificate.Subject -notmatch "Python Software Foundation") { throw "Python-Signatur ungültig: $($sig.Status)" }
 Write-Host "Python $pv, signiert von $($sig.SignerCertificate.Subject)"
 
-Exec $py -m pip install --no-warn-script-location --disable-pip-version-check --only-binary=:all: --no-binary=bless,pysetupdi -r "$W\app\dartbridge\requirements.txt"
+# pysetupdi (von bless verlangt) gibt es nicht auf PyPI – fester Stand aus dem Original-Repo
+Exec $py -m pip install --disable-pip-version-check "https://github.com/gwangyi/pysetupdi/archive/4b48c1da115f571e82876ee7659e78ec4d1e2ae9.zip"
+Exec $py -m pip install --no-warn-script-location --disable-pip-version-check --only-binary=:all: --no-binary=bless -r "$W\app\dartbridge\requirements.txt"
 foreach ($m in "aiohttp", "bleak", "bless", "pynput.keyboard", "win32api") { Exec $py -c "import sys; sys.coinit_flags=0; import $m; print('$m ok')" }
 Exec $py -m pip list
 Remove-Item "$W\python\Scripts" -Recurse -Force -ErrorAction SilentlyContinue    # feste Pfade vom Bau-Rechner
