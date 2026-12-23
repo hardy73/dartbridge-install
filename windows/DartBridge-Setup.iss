@@ -20,6 +20,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir={#Out}
 OutputBaseFilename=DartBridge-Setup
 SetupIconFile=dartbridge.ico
+LicenseFile=..\LICENSE.txt
 UninstallDisplayIcon={app}\DartBridge.ico
 Compression=lzma2
 SolidCompression=yes
@@ -65,6 +66,7 @@ Type: files; Name: "{userprograms}\DartBridge\*.lnk"
 [Files]
 Source: "{#W}\app\dartbridge\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 ; eigener Name: Windows merkt sich Symbole je Datei und zeigte sonst weiter das alte
+Source: "..\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "dartbridge.ico"; DestDir: "{app}"; DestName: "DartBridge.ico"; Flags: ignoreversion
 Source: "dartbridge.ico"; DestDir: "{app}\windows"; Flags: ignoreversion
 Source: "{#W}\python\*"; DestDir: "{app}\python"; Flags: recursesubdirs createallsubdirs ignoreversion

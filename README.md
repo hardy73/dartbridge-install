@@ -39,6 +39,9 @@ Einstellungen werden vorher in deinen Benutzerordner gesichert.
 curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
 ```
 
+### Lizenz
+© hardy73. DartBridge ist kostenlos nutzbar, auch in Vereinen, Kneipen und Firmen. Weitergabe und Änderung sind nicht erlaubt: [LICENSE.txt](LICENSE.txt). Verwendete Bibliotheken: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge ist ein unabhängiges Projekt; genannte Marken gehören ihren jeweiligen Inhabern.
+
 ---
 
 # English
@@ -78,3 +81,6 @@ Your settings are backed up to your home folder first.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
 ```
+
+### License
+© hardy73. DartBridge is free to use, also for clubs, pubs and companies. Redistribution and modification are not permitted: [LICENSE.txt](LICENSE.txt). Libraries used: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge is an independent project; trademarks belong to their respective owners.

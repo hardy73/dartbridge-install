@@ -33,6 +33,7 @@ Exec $py -m pip list
 Remove-Item "$W\python\Scripts" -Recurse -Force -ErrorAction SilentlyContinue    # feste Pfade vom Bau-Rechner
 Get-ChildItem "$W\python" -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
 
+Set-Content "$Here\..\LICENSE.txt" (Get-Content "$Here\..\LICENSE.txt" -Raw -Encoding utf8) -Encoding utf8BOM -NoNewline
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { Exec choco install innosetup -y --no-progress }
 Exec $iscc /Qp "/DAppVersion=$Version" "/DW=$W" "/DOut=$((Resolve-Path $Out).Path)" "$Here\DartBridge-Setup.iss"

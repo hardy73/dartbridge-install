@@ -89,6 +89,8 @@ get "$BASE/latest.json" "$TMP/latest.json"
 val() { sed -n "s/.*\"$1\": *\"\([^\"]*\)\".*/\1/p" "$TMP/latest.json" | head -1; }
 VER="$(val version)"; ZIP="$(val zip)"; SUM="$(val zip_sha256)"
 if [ -z "$VER" ] || [ -z "$ZIP" ] || [ -z "$SUM" ]; then fail "Update-Kanal nicht lesbar" "Cannot read the update channel"; fi
+t "Lizenz (kostenlos nutzbar, Weitergabe und Änderung nicht erlaubt): https://github.com/hardy73/dartbridge-install/blob/main/LICENSE.txt" \
+  "License (free to use, no redistribution or modification): https://github.com/hardy73/dartbridge-install/blob/main/LICENSE.txt"
 t "Lade DartBridge $VER ($CH) …" "Downloading DartBridge $VER ($CH) …"
 get "$BASE/$ZIP" "$TMP/dartbridge.zip"
 [ "$(sha "$TMP/dartbridge.zip")" = "$SUM" ] || fail "Prüfsumme von DartBridge stimmt nicht" "DartBridge checksum mismatch"
