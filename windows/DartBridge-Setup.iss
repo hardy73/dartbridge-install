@@ -1,7 +1,7 @@
 ﻿; DartBridge-Setup.exe – DartBridge (Stable) samt eigenem Python und allen Paketen. Gebaut von build.ps1.
 ; Gleiche AppId und gleicher Ordner wie die bisherige Installation: aktualisiert diese, Einstellungen bleiben.
 #define Ps "{sys}\WindowsPowerShell\v1.0\powershell.exe"
-#define PsArgs "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{app}\windows\"
+#define PsArgs "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File """"{app}\windows\"
 
 [Setup]
 AppId={{7E4F3B2A-5C1D-4E8B-9A6F-DA27B21D6E01}
