@@ -13,10 +13,10 @@ fehler() { echo "$(t FEHLER ERROR): $(t "$1" "$2")" >&2; exit 1; }
 command -v systemctl >/dev/null || fehler "Dieses System nutzt kein systemd – der Dienst lässt sich hier nicht einrichten." "This system does not use systemd – the service cannot be set up."
 [ -z "$SUDO" ] || command -v sudo >/dev/null || fehler "sudo fehlt – bitte als root aufrufen." "sudo is missing – please run as root."
 
-# Python 3.10 oder neuer suchen
+# Python 3.10 bis 3.14 suchen (die Bluetooth-Pakete laufen mit 3.15 noch nicht)
 such_python() {
   for p in python3 python3.14 python3.13 python3.12 python3.11 python3.10; do
-    if command -v "$p" >/dev/null && "$p" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then echo "$p"; return 0; fi
+    if command -v "$p" >/dev/null && "$p" -c 'import sys; sys.exit(not (3, 10) <= sys.version_info < (3, 15))' 2>/dev/null; then echo "$p"; return 0; fi
   done
   return 1
 }
@@ -29,6 +29,7 @@ if command -v apt-get >/dev/null; then
 elif command -v dnf >/dev/null; then
   echo "Linux: Fedora (dnf)"
   $SUDO dnf install -y python3 python3-devel bluez dbus-devel gcc kernel-headers
+  such_python >/dev/null || $SUDO dnf install -y python3.14 python3.14-devel
 elif command -v pacman >/dev/null; then
   echo "Linux: Arch Linux (pacman)"
   $SUDO pacman -S --needed --noconfirm python bluez bluez-utils dbus gcc linux-api-headers \
@@ -42,7 +43,7 @@ elif command -v zypper >/dev/null; then
 else
   fehler "Paketverwaltung nicht erkannt (apt, dnf, pacman, zypper)." "Package manager not recognised (apt, dnf, pacman, zypper)."
 fi
-PY="$(such_python)" || fehler "Python 3.10 oder neuer nicht gefunden." "Python 3.10 or later not found."
+PY="$(such_python)" || fehler "Kein passendes Python gefunden (nötig: 3.10 bis 3.14)." "No suitable Python found (needed: 3.10 to 3.14)."
 echo "Python: $($PY --version 2>&1)"
 
 # Nicht jedes System hat die Gruppe „bluetooth“ und startet den Bluetooth-Dienst von selbst
