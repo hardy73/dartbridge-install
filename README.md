@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/ins
 ```
 
 ### Lizenz
-© hardy73. DartBridge ist kostenlos nutzbar, auch in Vereinen, Kneipen und Firmen. Weitergabe und Änderung sind nicht erlaubt: [LICENSE.txt](LICENSE.txt). Verwendete Bibliotheken: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge ist ein unabhängiges Projekt; genannte Marken gehören ihren jeweiligen Inhabern.
+© Dirk Hartmann. DartBridge ist kostenlos nutzbar, auch in Vereinen, Kneipen und Firmen. Weitergabe und Änderung sind nicht erlaubt: [LICENSE.txt](LICENSE.txt). Verwendete Bibliotheken: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge ist ein unabhängiges Projekt; genannte Marken gehören ihren jeweiligen Inhabern.
 
 ---
 
@@ -107,4 +107,4 @@ curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/ins
 ```
 
 ### License
-© hardy73. DartBridge is free to use, also for clubs, pubs and companies. Redistribution and modification are not permitted: [LICENSE.txt](LICENSE.txt). Libraries used: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge is an independent project; trademarks belong to their respective owners.
+© Dirk Hartmann. DartBridge is free to use, also for clubs, pubs and companies. Redistribution and modification are not permitted: [LICENSE.txt](LICENSE.txt). Libraries used: [licenses.txt](https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt). DartBridge is an independent project; trademarks belong to their respective owners.

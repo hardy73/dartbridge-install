@@ -1,5 +1,5 @@
 DartBridge – Lizenz / License
-Copyright (c) 2025-2026 hardy73. Alle Rechte vorbehalten. / All rights reserved.
+Copyright (c) 2025-2026 Dirk Hartmann. Alle Rechte vorbehalten. / All rights reserved.
 
 ================================================================================
 DEUTSCH (maßgebliche Fassung)
@@ -14,7 +14,7 @@ und Dial, die Installationsprogramme, das Logo und die mitgelieferten Dokumente 
    gewerblicher Nutzung vor Ort (zum Beispiel an den Dartboards einer Kneipe oder bei Turnieren).
 
 2. Was nicht erlaubt ist
-   Ohne schriftliche Zustimmung von hardy73 darfst du DartBridge oder Teile davon nicht
+   Ohne schriftliche Zustimmung von Dirk Hartmann darfst du DartBridge oder Teile davon nicht
    a) weitergeben, veröffentlichen, vermieten oder verkaufen, auch nicht vorinstalliert auf Geräten.
       Verlinke stattdessen auf https://github.com/hardy73/dartbridge-install;
    b) verändern oder veränderte Fassungen verbreiten;
@@ -34,7 +34,7 @@ und Dial, die Installationsprogramme, das Logo und die mitgelieferten Dokumente 
 
 4. Gewährleistung und Haftung
    DartBridge wird unentgeltlich und so bereitgestellt, wie es ist, ohne Zusage bestimmter Eigenschaften oder
-   ständiger Verfügbarkeit. hardy73 haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von
+   ständiger Verfügbarkeit. Dirk Hartmann haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von
    Leben, Körper oder Gesundheit und nach dem Produkthaftungsgesetz. Im Übrigen ist die Haftung ausgeschlossen,
    soweit das Gesetz es zulässt.
 
@@ -60,7 +60,7 @@ Dial, the installers, the logo and the included documents and print files ("Dart
    example at the dartboards of a pub or at tournaments).
 
 2. What is not permitted
-   Without written permission from hardy73 you may not
+   Without written permission from Dirk Hartmann you may not
    a) redistribute, publish, rent out or sell DartBridge or parts of it, including preinstalled on devices.
       Please link to https://github.com/hardy73/dartbridge-install instead;
    b) modify it or distribute modified versions;
@@ -80,7 +80,7 @@ Dial, the installers, the logo and the included documents and print files ("Dart
 
 4. Warranty and liability
    DartBridge is provided free of charge and as is, without any promise of particular features or continuous
-   availability. hardy73 is liable without limitation for intent and gross negligence, for injury to life, body or
+   availability. Dirk Hartmann is liable without limitation for intent and gross negligence, for injury to life, body or
    health and under the German Product Liability Act. Otherwise liability is excluded as far as the law permits.
 
 5. Termination
