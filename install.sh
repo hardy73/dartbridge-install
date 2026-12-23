@@ -13,7 +13,7 @@ main() {
 set -euo pipefail
 UPD="${DB_UPDATE_BASE:-https://raw.githubusercontent.com/hardy73/dartbridge-updates/main}"
 RAW="${DB_RAW_BASE:-https://raw.githubusercontent.com/hardy73/dartbridge-install/main}"
-REL="${DB_RELEASE_BASE:-https://github.com/hardy73/dartbridge-install/releases/latest/download}"
+REL="${DB_RELEASE_BASE:-https://github.com/hardy73/dartbridge-install/releases/download/mac}"
 PORT=3190
 case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in de*) DE=1;; *) DE=0;; esac
 OS="$(uname -s)"

@@ -10,15 +10,18 @@ permissions: {contents: read}
 jobs:
   check:
     runs-on: ubuntu-latest
-    outputs: {version: "${{ steps.v.outputs.version }}", build: "${{ steps.v.outputs.build }}"}
+    outputs: {version: "${{ steps.v.outputs.version }}", build: "${{ steps.v.outputs.build }}", mac: "${{ steps.v.outputs.mac }}", machash: "${{ steps.v.outputs.machash }}"}
     steps:
       - uses: actions/checkout@v4
       - id: v
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           V=$(python3 fetch-stable.py); B=true
-          N=$(gh release view "v$V" --json assets --jq '[.assets[].name|select(startswith("SHA256SUMS-"))]|length' 2>/dev/null || echo 0)
-          if [ "${{ github.event_name }}" = schedule ] && [ "$N" = 2 ]; then B=false; fi
+          if [ "${{ github.event_name }}" = schedule ] && gh release view "v$V" >/dev/null 2>&1; then B=false; fi
+          # Die Mac-App hängt nicht von der DartBridge-Version ab: nur bauen, wenn sich ihre Quellen geändert haben
+          H=$(cat VERSION install.sh mac/* assets/* | sha256sum | cut -c1-16); M=true
+          if gh release view mac --json body --jq .body 2>/dev/null | grep -q "$H"; then M=false; fi
+          echo "mac=$M" >> "$GITHUB_OUTPUT"; echo "machash=$H" >> "$GITHUB_OUTPUT"; echo "Mac bauen: $M ($H)"
           echo "version=$V" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"; echo "Stable $V, bauen: $B"
 
   windows:
@@ -41,7 +44,7 @@ jobs:
 
   mac:
     needs: check
-    if: needs.check.outputs.build == 'true'
+    if: needs.check.outputs.mac == 'true'
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
@@ -73,27 +76,24 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash linux-test.sh ${{ matrix.image }}
 
-  # Windows und Mac getrennt, damit fehlende Mac-Rechner bei GitHub Windows nicht aufhalten
   release-windows:
     needs: [check, windows, linux]
     runs-on: ubuntu-latest
     permissions: {contents: write}
-    concurrency: {group: release, cancel-in-progress: false}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: windows, path: out}
-      - run: bash release.sh SHA256SUMS-windows
-        env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash release.sh windows "${{ needs.check.outputs.version }}"
 
   release-mac:
-    needs: [check, mac, linux]
+    needs: [check, mac]
     runs-on: ubuntu-latest
     permissions: {contents: write}
-    concurrency: {group: release, cancel-in-progress: false}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: mac, path: out}
-      - run: bash release.sh SHA256SUMS-mac
-        env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash release.sh mac "${{ needs.check.outputs.machash }}"
