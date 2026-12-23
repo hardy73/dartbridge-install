@@ -110,7 +110,7 @@ fi
 ARCH=x86_64; if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || echo 0)" = 1 ]; then ARCH=arm64; fi
 PKG="DartBridge-Mac-$ARCH.tar.gz"
 t "Lade die Mac-App ($ARCH) …" "Downloading the Mac app ($ARCH) …"
-get "$REL/SHA256SUMS" "$TMP/SHA256SUMS"
+get "$REL/SHA256SUMS-mac" "$TMP/SHA256SUMS"
 get "$REL/$PKG" "$TMP/$PKG"
 [ "$(sha "$TMP/$PKG")" = "$(sed -n "s/^\([0-9a-f]\{64\}\) [ *]$PKG\$/\1/p" "$TMP/SHA256SUMS")" ] || fail "Prüfsumme der Mac-App stimmt nicht" "Mac app checksum mismatch"
 mkdir "$TMP/mac"; tar -xzf "$TMP/$PKG" -C "$TMP/mac"

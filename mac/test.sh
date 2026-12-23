@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Testet install.sh und die Mac-App mit dem frisch gebauten Paket: mac/test.sh <Ordner>
 set -euo pipefail
-OUT="$(cd "$1" && pwd)"; (cd "$OUT" && shasum -a 256 DartBridge-Mac-*.tar.gz > SHA256SUMS)
+OUT="$(cd "$1" && pwd)"; (cd "$OUT" && shasum -a 256 DartBridge-Mac-*.tar.gz > SHA256SUMS-mac)
 export DB_RELEASE_BASE="file://$OUT"
 R="$HOME/Library/Application Support/DartBridge/app"
 up() { curl -fs -m 2 http://127.0.0.1:3190/api/status >/dev/null; }
@@ -18,4 +18,4 @@ echo '{"probe": 1}' > "$R/probe.json"
 cat install.sh | bash; up; [ -f "$R/probe.json" ]; echo "ok: erneute Installation behält eigene Dateien"
 pkill -f DartBridge.app/Contents/MacOS/DartBridge; sleep 5; ! up; ! pgrep -f -- "-m dartbridge"; echo "ok: Beenden beendet alles"
 cat install.sh | bash -s -- --uninstall; [ ! -e "$R" ] && [ ! -e "$HOME/Applications/DartBridge.app" ]; echo "ok: entfernt"
-rm -f "$OUT/SHA256SUMS"
+rm -f "$OUT/SHA256SUMS-mac"

@@ -20,7 +20,7 @@ Den Befehl oder das Setup noch einmal auszuführen aktualisiert DartBridge, dein
 
 ### Windows
 - Python und alle Pakete sind im Setup enthalten. Administratorrechte braucht nur die Firewall-Freigabe.
-- Das Setup ist nicht signiert. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Prüfsumme: `SHA256SUMS` beim [Release](https://github.com/hardy73/dartbridge-install/releases/latest).
+- Das Setup ist nicht signiert. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Prüfsumme: `SHA256SUMS-windows` beim [Release](https://github.com/hardy73/dartbridge-install/releases/latest).
 - Entfernen: Einstellungen → Apps → DartBridge. Deine Einstellungen werden nach `Dokumente\DartBridge-Einstellungen` gesichert.
 
 ### Mac (macOS 12 oder neuer, Apple Silicon und Intel)
@@ -60,7 +60,7 @@ Running the command or the setup again updates DartBridge and keeps your setting
 
 ### Windows
 - Python and all packages are included. Only the firewall option needs administrator rights.
-- The setup is not signed. If Windows shows “Windows protected your PC”, choose **More info → Run anyway**. Checksum: `SHA256SUMS` in the [release](https://github.com/hardy73/dartbridge-install/releases/latest).
+- The setup is not signed. If Windows shows “Windows protected your PC”, choose **More info → Run anyway**. Checksum: `SHA256SUMS-windows` in the [release](https://github.com/hardy73/dartbridge-install/releases/latest).
 - Uninstall: Settings → Apps → DartBridge. Your settings are backed up to `Documents\DartBridge-Einstellungen`.
 
 ### Mac (macOS 12 or later, Apple silicon and Intel)

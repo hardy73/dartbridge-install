@@ -17,7 +17,8 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           V=$(python3 fetch-stable.py); B=true
-          if [ "${{ github.event_name }}" = schedule ] && gh release view "v$V" >/dev/null 2>&1; then B=false; fi
+          N=$(gh release view "v$V" --json assets --jq '[.assets[].name|select(startswith("SHA256SUMS-"))]|length' 2>/dev/null || echo 0)
+          if [ "${{ github.event_name }}" = schedule ] && [ "$N" = 2 ]; then B=false; fi
           echo "version=$V" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"; echo "Stable $V, bauen: $B"
 
   windows:
@@ -72,16 +73,27 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash linux-test.sh ${{ matrix.image }}
 
-  release:
-    needs: [check, windows, mac, linux]
+  # Windows und Mac getrennt, damit fehlende Mac-Rechner bei GitHub Windows nicht aufhalten
+  release-windows:
+    needs: [check, windows, linux]
     runs-on: ubuntu-latest
     permissions: {contents: write}
+    concurrency: {group: release, cancel-in-progress: false}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: {path: out, merge-multiple: true}
-      - env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
-        run: |
-          cd out; sha256sum DartBridge-* > SHA256SUMS; cat SHA256SUMS; cd ..
-          if gh release view "v$V" >/dev/null 2>&1; then gh release upload "v$V" out/* --clobber
-          else gh release create "v$V" out/* --latest --target "$GITHUB_SHA" -t "DartBridge $V" -n "Windows: **DartBridge-Setup.exe** · Linux / Raspberry Pi / Mac: [Anleitung / Instructions](https://github.com/hardy73/dartbridge-install#readme)"; fi
+        with: {name: windows, path: out}
+      - run: bash release.sh SHA256SUMS-windows
+        env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
+
+  release-mac:
+    needs: [check, mac, linux]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    concurrency: {group: release, cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: mac, path: out}
+      - run: bash release.sh SHA256SUMS-mac
+        env: {GH_TOKEN: "${{ github.token }}", V: "${{ needs.check.outputs.version }}"}
