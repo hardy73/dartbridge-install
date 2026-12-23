@@ -1,0 +1,80 @@
+<img src="assets/icon-512.png" width="96" alt="DartBridge">
+
+# DartBridge – Installation
+
+DartBridge verbindet Autodarts oder ein Bluetooth-Dartboard mit deinen Darts-Apps.
+[English below](#english)
+
+| System | So geht's |
+|---|---|
+| **Windows 10/11** | [**DartBridge-Setup.exe herunterladen**](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Setup.exe) und starten |
+| **Linux, Raspberry Pi, Mac** | Terminal öffnen und den Befehl unten einfügen |
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash
+```
+
+Danach im Browser **http://localhost:3190** öffnen (von anderen Geräten: `http://<IP-Adresse>:3190`).
+
+Den Befehl oder das Setup noch einmal auszuführen aktualisiert DartBridge, deine Einstellungen bleiben. Neue Versionen gibt es auch in der Oberfläche unter **System → Update**.
+
+### Windows
+- Python und alle Pakete sind im Setup enthalten. Administratorrechte braucht nur die Firewall-Freigabe.
+- Das Setup ist nicht signiert. Zeigt Windows „Der Computer wurde durch Windows geschützt“: **Weitere Informationen → Trotzdem ausführen**. Prüfsumme: `SHA256SUMS` beim [Release](https://github.com/hardy73/dartbridge-install/releases/latest).
+- Entfernen: Einstellungen → Apps → DartBridge. Deine Einstellungen werden nach `Dokumente\DartBridge-Einstellungen` gesichert.
+
+### Mac (macOS 12 oder neuer, Apple Silicon und Intel)
+- Ohne `sudo` aufrufen. DartBridge liegt danach in `~/Applications` und zeigt ein Symbol in der Menüleiste: Oberfläche öffnen, bei der Anmeldung starten, beenden.
+- Fragt macOS nach **Bluetooth** oder dem **lokalen Netzwerk**, bitte erlauben.
+- Für den Tastatur-Ausgang zusätzlich: Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen → DartBridge.
+
+### Linux und Raspberry Pi
+- Raspberry Pi OS, Debian 12, Ubuntu, Mint, Fedora, Arch, Manjaro, openSUSE. Nötig sind systemd und Python 3.10 oder neuer (wird bei Bedarf installiert).
+- DartBridge liegt in `~/dartbridge` und startet als Dienst automatisch mit. Protokoll: `journalctl -u dartbridge -f`
+- Anderer Ordner: `… | DARTBRIDGE_DIR=/pfad bash`
+
+### Entfernen (Linux, Mac)
+Einstellungen werden vorher in deinen Benutzerordner gesichert.
+```bash
+curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
+```
+
+---
+
+# English
+
+DartBridge connects Autodarts or a Bluetooth dartboard to your favorite dart apps.
+
+| System | How to install |
+|---|---|
+| **Windows 10/11** | [**Download DartBridge-Setup.exe**](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Setup.exe) and run it |
+| **Linux, Raspberry Pi, Mac** | Open a terminal and paste the command below |
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash
+```
+
+Then open **http://localhost:3190** in your browser (from other devices: `http://<IP address>:3190`).
+
+Running the command or the setup again updates DartBridge and keeps your settings. New versions are also offered in the web interface under **System → Update**.
+
+### Windows
+- Python and all packages are included. Only the firewall option needs administrator rights.
+- The setup is not signed. If Windows shows “Windows protected your PC”, choose **More info → Run anyway**. Checksum: `SHA256SUMS` in the [release](https://github.com/hardy73/dartbridge-install/releases/latest).
+- Uninstall: Settings → Apps → DartBridge. Your settings are backed up to `Documents\DartBridge-Einstellungen`.
+
+### Mac (macOS 12 or later, Apple silicon and Intel)
+- Run it without `sudo`. DartBridge is placed in `~/Applications` and shows a menu bar icon: open web interface, start at login, quit.
+- When macOS asks for **Bluetooth** or **local network** access, please allow it.
+- Keyboard output also needs: System Settings → Privacy & Security → Accessibility → DartBridge.
+
+### Linux and Raspberry Pi
+- Raspberry Pi OS, Debian 12, Ubuntu, Mint, Fedora, Arch, Manjaro, openSUSE. Requires systemd and Python 3.10 or later (installed if needed).
+- DartBridge lives in `~/dartbridge` and starts automatically as a service. Log: `journalctl -u dartbridge -f`
+- Different folder: `… | DARTBRIDGE_DIR=/path bash`
+
+### Uninstall (Linux, Mac)
+Your settings are backed up to your home folder first.
+```bash
+curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
+```
