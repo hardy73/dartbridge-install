@@ -27,6 +27,7 @@ Den Befehl oder das Setup noch einmal auszuführen aktualisiert DartBridge, dein
 ### Mac (macOS 12 oder neuer, Apple Silicon und Intel)
 - Ohne `sudo` aufrufen. DartBridge liegt danach in `~/Applications` und zeigt ein Symbol in der Menüleiste: Oberfläche öffnen, bei der Anmeldung starten, beenden.
 - Fragt macOS nach **Bluetooth** oder dem **lokalen Netzwerk**, bitte erlauben.
+- Verbindet sich die Darts-App zum ersten Mal, fragt der Mac eventuell nach: die Verbindung **am Mac bestätigen**, sonst kommt sie nicht zustande.
 - Für den Tastatur-Ausgang zusätzlich: Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen → DartBridge.
 
 ### Linux und Raspberry Pi
@@ -82,6 +83,7 @@ Running the command or the setup again updates DartBridge and keeps your setting
 ### Mac (macOS 12 or later, Apple silicon and Intel)
 - Run it without `sudo`. DartBridge is placed in `~/Applications` and shows a menu bar icon: open web interface, start at login, quit.
 - When macOS asks for **Bluetooth** or **local network** access, please allow it.
+- When the dart app connects for the first time, your Mac may ask for confirmation: **accept the connection on the Mac**, otherwise it will not be established.
 - Keyboard output also needs: System Settings → Privacy & Security → Accessibility → DartBridge.
 
 ### Linux and Raspberry Pi

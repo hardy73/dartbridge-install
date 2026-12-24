@@ -19,7 +19,7 @@ jobs:
           V=$(python3 fetch-stable.py); B=true
           if [ "${{ github.event_name }}" = schedule ] && gh release view "v$V" >/dev/null 2>&1; then B=false; fi
           # Die Mac-App hängt nicht von der DartBridge-Version ab: nur bauen, wenn sich ihre Quellen geändert haben
-          H=$(cat VERSION install.sh mac/* assets/* | sha256sum | cut -c1-16); M=true
+          H=$(cat VERSION LICENSE.txt install.sh mac/* assets/* | sha256sum | cut -c1-16); M=true
           if gh release view mac --json body --jq .body 2>/dev/null | grep -q "$H"; then M=false; fi
           echo "mac=$M" >> "$GITHUB_OUTPUT"; echo "machash=$H" >> "$GITHUB_OUTPUT"; echo "Mac bauen: $M ($H)"
           echo "version=$V" >> "$GITHUB_OUTPUT"; echo "build=$B" >> "$GITHUB_OUTPUT"; echo "Stable $V, bauen: $B"
