@@ -45,7 +45,7 @@ Spätere Updates gehen ohne Kabel in der Oberfläche unter **System → Update**
 
 Ohne Chrome oder Edge: [DartBridge-Stick-USB.zip](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Stick-USB.zip) oder [DartBridge-Dial-USB.zip](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Dial-USB.zip) laden, entpacken und `Aufspielen-…` starten (braucht Python 3). Blockiert der Mac das Skript: im Terminal `bash ` eintippen, das Skript ins Fenster ziehen und Enter drücken.
 
-### Entfernen (Linux, Mac)
+### Entfernen (Linux, Raspberry Pi, Mac)
 Einstellungen werden vorher in deinen Benutzerordner gesichert.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
@@ -100,7 +100,7 @@ Later updates work without a cable in the web interface under **System → Updat
 
 Without Chrome or Edge: download [DartBridge-Stick-USB.zip](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Stick-USB.zip) or [DartBridge-Dial-USB.zip](https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Dial-USB.zip), unpack it and run `Aufspielen-…` (needs Python 3). If your Mac blocks the script, type `bash ` in the terminal, drag the script into the window and press Enter.
 
-### Uninstall (Linux, Mac)
+### Uninstall (Linux, Raspberry Pi, Mac)
 Your settings are backed up to your home folder first.
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall
