@@ -47,7 +47,7 @@
     <div id="fail" hidden><p class="err" id="why"></p></div>
     <details id="logbox" hidden><summary class="mute" data-t="log"></summary><pre id="log"></pre></details></section>
 </main>
-<footer class="mute"><span data-t="other"></span> <a href="https://github.com/hardy73/dartbridge-install#readme" data-t="readme"></a><br>
+<footer class="mute"><a href="anleitung/" id="guide" data-t="guide"></a><br><span data-t="other"></span> <a href="https://github.com/hardy73/dartbridge-install#readme" data-t="readme"></a><br>
   © Dirk Hartmann · <a href="https://github.com/hardy73/dartbridge-install/blob/main/LICENSE.txt" data-t="lic"></a> ·
   <a href="https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt" data-t="lics"></a> · esptool-js: <a href="esptool-LICENSE.txt">Apache-2.0</a></footer>
 <script type="module">
@@ -71,7 +71,7 @@ de: {title: "DartBridge auf Stick oder Dial installieren", loading: "Suche die a
   e_dl: "Die Firmware ließ sich nicht vollständig laden. Bitte Internetverbindung prüfen. Am Gerät wurde nichts verändert.",
   e_lost: "Die Verbindung ist beim Schreiben abgebrochen. Gerät mit gedrücktem BOOT neu anstecken und noch einmal installieren. Hilft das nicht, ein anderes USB-Kabel nehmen.",
   e_none: "Kein Gerät ausgewählt. Fehlt es in der Liste: mit gedrücktem BOOT neu anstecken. Manche USB-Kabel können nur laden.",
-  log: "Technische Einzelheiten", other: "Für Windows, Linux, Mac und Raspberry Pi oder ohne Chrome:", readme: "Anleitung", lic: "Lizenz", lics: "Verwendete Bibliotheken"},
+  log: "Technische Einzelheiten", other: "Für Windows, Linux, Mac und Raspberry Pi oder ohne Chrome:", readme: "Anleitung", lic: "Lizenz", lics: "Verwendete Bibliotheken", guide: "Komplette Anleitung zu DartBridge"},
 en: {title: "Install DartBridge on Stick or Dial", loading: "Looking for the current version …", ver: v => `Version ${v} (stable)`,
   noinfo: "Could not load the current version. Please check your internet connection and reload the page.",
   nosup: "This browser cannot access USB devices.", nosup2: "Open this page on a computer with Chrome, Edge or Opera. Safari, phones and tablets do not support it.",
@@ -88,7 +88,7 @@ en: {title: "Install DartBridge on Stick or Dial", loading: "Looking for the cur
   e_dl: "The firmware could not be downloaded completely. Please check your internet connection. Nothing was changed on the device.",
   e_lost: "The connection was lost while writing. Plug the device in again while holding BOOT and install once more. If that does not help, use a different USB cable.",
   e_none: "No device selected. If it is missing from the list, plug it in again while holding BOOT. Some USB cables can only charge.",
-  log: "Technical details", other: "For Windows, Linux, Mac and Raspberry Pi, or without Chrome:", readme: "Instructions", lic: "License", lics: "Libraries used"}};
+  log: "Technical details", other: "For Windows, Linux, Mac and Raspberry Pi, or without Chrome:", readme: "Instructions", lic: "License", lics: "Libraries used", guide: "Complete DartBridge guide"}};
 const $ = id => document.getElementById(id);
 let L = "de", info = null, busy = false, dead = false, last = null;
 const pick = n => document.querySelector(`input[name=${n}]:checked`).value;
@@ -100,6 +100,7 @@ function say() {                                         // Meldungen in der gew
 function lang(l) {
   L = l; document.documentElement.lang = l; $("lang").value = l; document.title = T[l].title;
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = T[l][e.dataset.t];
+  document.getElementById("guide").href = l === "en" ? "guide/" : "anleitung/";
   say(); try { localStorage.setItem("lang", l); } catch (e) {}
 }
 const tell = (id, k, a) => { last = [id, k, a]; say(); };

@@ -3,6 +3,9 @@
 # DartBridge – Installation
 
 DartBridge verbindet Autodarts oder ein Bluetooth-Dartboard mit deinen Darts-Apps.
+
+**[Zur kompletten Anleitung](https://hardy73.github.io/dartbridge-install/anleitung/)** mit Bildern und Hilfe bei Problemen.
+
 [English below](#english)
 
 | System | So geht's |
@@ -60,6 +63,8 @@ curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/ins
 # English
 
 DartBridge connects Autodarts or a Bluetooth dartboard to your favorite dart apps.
+
+**[Open the complete guide](https://hardy73.github.io/dartbridge-install/guide/)** with pictures and troubleshooting.
 
 | System | How to install |
 |---|---|

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartBridge guide</title>
+<meta name="description" content="Install DartBridge, connect your board and app, use it every day and solve problems.">
+<link rel="alternate" hreflang="de" href="../anleitung/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%232FBF71'%3E%3Crect x='8' y='8' width='9' height='48' rx='1.5' fill='%232FBF71' stroke='none'/%3E%3Cpath d='M23 12.5H30A19.5 19.5 0 0 1 30 51.5H23' stroke-width='9'/%3E%3Ccircle cx='30' cy='32' r='5.5' fill='%232FBF71' stroke='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../anleitung-bilder/stil.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to content</a>
+<header><a class="brand" href="#start"><svg viewBox="0 0 64 64" width="30" height="30" fill="none" stroke="#2FBF71" aria-hidden="true"><rect x="8" y="8" width="9" height="48" rx="1.5" fill="#2FBF71" stroke="none"/><path d="M23 12.5H30A19.5 19.5 0 0 1 30 51.5H23" stroke-width="9"/><circle cx="30" cy="32" r="5.5" fill="#2FBF71" stroke="none"/></svg><b>DartBridge guide</b></a>
+<div class="find"><input id="q" type="search" placeholder="Search" aria-label="Search" autocomplete="off"><div id="hits" hidden data-none="Nothing found. Try another word."></div></div>
+<a id="other" class="lang" hreflang="de" lang="de" href="../anleitung/">Deutsch</a></header>
+<div class="page">
+<nav class="toc" aria-label="Chapters"><details id="menu" open><summary>Chapters</summary><div><a href="#start">Start</a><a href="#installieren">Install</a><a href="#quelle">Connect a source</a><a href="#app">Connect an app</a><a href="#oberflaeche">Web interface</a><a href="#geraete">Stick and Dial</a><a href="#anzeige">Board and display</a><a href="#updates">Updates</a><a href="#hilfe">Troubleshooting</a><a href="#bastler">For makers</a><a class="ext" href="../">Install Stick and Dial</a></div></details></nav>
+<main data-ok="Copied">
+<section class="ch" id="start">
+<h1>One dartboard, many dart apps</h1>
+<p class="lead">DartBridge takes the throws from Autodarts or from a Bluetooth dartboard and passes them on to your dart apps. For example, you can play the DARTSLIVE app with a GranBoard, or the GranBoard app with Autodarts.</p>
+<div class="flow" role="img" aria-label="Board, then DartBridge, then app"><div><b>Your board</b><span>Autodarts or Bluetooth board</span></div><i>→</i><div class="mid"><b>DartBridge</b><span>on a computer, Stick or Dial</span></div><i>→</i><div><b>Your app</b><span>phone, tablet or browser</span></div></div>
+<h2 id="dein-weg">Your route</h2>
+<div class="pick" id="pick">
+<fieldset><legend>What do you throw at?</legend>
+<label><input type="radio" name="src" value="ad"><b>Autodarts</b><span>cameras at the board</span></label>
+<label><input type="radio" name="src" value="bt" checked><b>Bluetooth board</b><span>GranBoard and others</span></label></fieldset>
+<fieldset><legend>Where should DartBridge run?</legend>
+<label><input type="radio" name="dev" value="pc" checked><b>Computer</b><span>Windows, Mac, Linux, Raspberry Pi</span></label>
+<label><input type="radio" name="dev" value="esp"><b>Stick or Dial</b><span>small device with a display</span></label></fieldset>
+<fieldset><legend>What do you want to play with?</legend>
+<label><input type="radio" name="app" value="phone" checked><b>Phone app</b><span>GranBoard, DARTSLIVE and others</span></label>
+<label><input type="radio" name="app" value="web"><b>Web app</b><span>dartcade, Arcade Darts</span></label>
+<label><input type="radio" name="app" value="key"><b>Type in scores</b><span>n01, Lidarts, DartCounter</span></label></fieldset>
+</div>
+<ol class="steps" id="way">
+<li data-dev="pc"><b>Install DartBridge.</b> <a href="#installieren">Instructions for Windows, Mac, Linux and Raspberry Pi</a></li>
+<li data-dev="esp"><b>Set up the Stick or Dial in your browser.</b> Connect it to the computer via USB and <a href="#stick-dial-installieren">follow the instructions</a>.</li>
+<li data-dev="esp"><b>Connect it to your Wi-Fi.</b> Scan the QR code on the display and <a href="#wlan">choose your network</a>.</li>
+<li data-dev="pc"><b>Open the web interface.</b> On this computer: <code>http://localhost:3190</code></li>
+<li data-dev="esp"><b>Open the web interface.</b> <code>http://dartbridge.local</code> or the address on the display</li>
+<li data-src="bt"><b>Connect the board.</b> Under “Source”, choose Bluetooth board and <a href="#bluetooth-board">let DartBridge search</a>.</li>
+<li data-src="ad"><b>Connect Autodarts.</b> Under “Source”, choose Autodarts and <a href="#autodarts">select the computer</a>.</li>
+<li data-app="phone"><b>Connect the app.</b> Under “Outputs”, switch on the Bluetooth board, <a href="#handy-apps">choose the matching model</a> and search for the board in the app.</li>
+<li data-app="web"><b>Connect the web app.</b> <a href="#dartcade">Pair dartcade</a> or <a href="#arcade-darts">enter the address in Arcade Darts</a>.</li>
+<li data-app="key"><b>Switch on keyboard input.</b> DartBridge <a href="#tastatur">types the scores for you</a>. <span data-dev="esp">The Stick or Dial must be plugged into the computer you play on.</span></li>
+<li><b>Test it.</b> Tap a segment of the board in the web interface. The throw must arrive in the app.</li>
+</ol>
+<h2 id="was-laeuft-wo">Computer, Stick or Dial?</h2>
+<p>All three can do almost the same. The main difference is convenience.</p>
+<table class="stack"><thead><tr><th></th><th>Computer</th><th>Stick</th><th>Dial</th></tr></thead><tbody>
+<tr><td>Device</td><td>Windows 10/11, Mac with macOS 12 or later, Linux, Raspberry Pi</td><td>Waveshare ESP32-S3-LCD-1.47</td><td>OpenNextion ONX2424G013</td></tr>
+<tr><td>Display</td><td>browser</td><td>small display and browser</td><td>round display and browser</td></tr>
+<tr><td>Controls on the device</td><td>–</td><td>one button</td><td>rotary knob</td></tr>
+<tr><td>Updates</td><td>automatic or with a click</td><td>with a click</td><td>with a click</td></tr>
+<tr><td>A good choice if</td><td>a computer already runs at the board</td><td>you want it as small as possible</td><td>you want to see the hits at the board</td></tr></tbody></table>
+<nav class="pn"><a class="nx" href="#installieren"><small>Next</small>Install</a></nav>
+</section>
+<section class="ch" id="installieren">
+<h1>Install</h1>
+<p class="lead">DartBridge is free of charge, also for clubs, pubs and companies.</p>
+<h2 id="windows">Windows 10 and 11</h2>
+<ol class="steps">
+<li><a class="btn" href="https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Setup.exe">Download DartBridge-Setup.exe</a></li>
+<li>Run the file. If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>. The message appears because the setup is not signed.</li>
+<li>Tick the options you want: start automatically at sign-in, and allow access from phone or tablet. Windows only asks for administrator rights for access from your home network.</li>
+<li>DartBridge opens in your browser. Later, start it from the Start menu or the desktop icon.</li></ol>
+<p>The Start menu also has <b>Quit DartBridge</b>, <b>DartBridge with console (troubleshooting)</b> and <b>DartBridge Bluetooth test</b>.</p>
+<h2 id="mac">Mac</h2>
+<p>For macOS 12 or later, on Apple silicon and Intel. Open the <b>Terminal</b> app, paste this line and press Enter. Do not use <code>sudo</code>.</p>
+<div class="code"><button type="button" class="cp">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash</code></pre></div>
+<ul><li>DartBridge then shows an icon in the menu bar. From there you open the interface, turn on start at login, see the log and quit the program.</li>
+<li>If macOS asks for <b>Bluetooth</b> or <b>local network</b> access, allow both.</li>
+<li>When a dart app connects for the first time, your Mac may ask you to confirm. <b>Accept the connection on the Mac</b>, otherwise it will not be established.</li>
+<li>Keyboard input also needs permission: System Settings → Privacy &amp; Security → Accessibility → DartBridge.</li></ul>
+<h2 id="linux">Linux and Raspberry Pi</h2>
+<p>For Raspberry Pi OS, Debian, Ubuntu, Mint, Fedora, Arch, Manjaro and openSUSE. Open a terminal, paste this line and press Enter:</p>
+<div class="code"><button type="button" class="cp">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash</code></pre></div>
+<ul><li>DartBridge then runs in the background and starts with the computer.</li>
+<li>You can install it directly on the Raspberry Pi that runs Autodarts. It then finds Autodarts by itself.</li>
+<li>If a firewall is active, the script tells you the command to open port 3190.</li></ul>
+<h2 id="oeffnen">Open the web interface</h2>
+<p>On the same computer: <code>http://localhost:3190</code>. From a phone or tablet on the same Wi-Fi: <code>http://</code>, then the computer's IP address, then <code>:3190</code>, for example <code>http://192.168.178.40:3190</code>.</p>
+<h2 id="stick-dial-installieren">Stick and Dial</h2>
+<p>You need a computer with <b>Chrome or Edge</b> and a USB cable that also carries data.</p>
+<ol class="steps">
+<li><a class="btn" href="../">Open the installation page</a> and choose Stick or Dial.</li>
+<li>Hold <b>BOOT</b>, plug the device in while holding it, then release BOOT.</li>
+<li>Click “Connect and install” and choose the device from the list.</li>
+<li>When everything is done, unplug the device and plug it in again <b>without BOOT</b>.</li></ol>
+<p>After that, any USB power supply will do. Continue with the <a href="#wlan">Wi-Fi setup</a>.</p>
+<details><summary>Install without Chrome or Edge</summary><p>Download <a href="https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Stick-USB.zip">DartBridge-Stick-USB.zip</a> or <a href="https://github.com/hardy73/dartbridge-install/releases/latest/download/DartBridge-Dial-USB.zip">DartBridge-Dial-USB.zip</a>, unpack it and run “Aufspielen-…”. Python 3 must be installed. If your Mac blocks the script, type <code>bash</code> and a space in the terminal, drag the script into the window and press Enter.</p></details>
+<h2 id="entfernen">Remove DartBridge</h2>
+<p>Your settings are backed up first.</p>
+<ul><li><b>Windows:</b> Settings → Apps → DartBridge → Uninstall. The backup is in <code>Documents\DartBridge-Einstellungen</code>.</li>
+<li><b>Mac, Linux and Raspberry Pi:</b> run this line in the terminal. The backup is in your home folder.</li></ul>
+<div class="code"><button type="button" class="cp">Copy</button><pre><code>curl -fsSL https://raw.githubusercontent.com/hardy73/dartbridge-install/main/install.sh | bash -s -- --uninstall</code></pre></div>
+<nav class="pn"><a class="pv" href="#start"><small>Back</small>Start</a><a class="nx" href="#quelle"><small>Next</small>Connect a source</a></nav>
+</section>
+<section class="ch" id="quelle">
+<h1>Connect a source</h1>
+<p class="lead">The source is the board you throw at. You choose it on the left of the web interface under “Source”.</p>
+<h2 id="bluetooth-board">Bluetooth board</h2>
+<div class="two"><div><ol class="steps">
+<li>Switch the board on. It must <b>not be connected to any app</b>. Close the app on your phone if necessary.</li>
+<li>Under “Source”, choose <b>Bluetooth board</b>. DartBridge searches for about 10 seconds.</li>
+<li>If exactly one board is found, DartBridge uses it. If there are several, choose yours from the list.</li>
+<li>When it says <b>connected</b>, you are done. DartBridge remembers the board and connects by itself from now on.</li></ol></div>
+<figure class="shot"><a href=../anleitung-bilder/quelle-bluetooth-en.webp target=_blank><img src="../anleitung-bilder/quelle-bluetooth-en.webp" width="856" height="736" alt="Source “Bluetooth board” with a connected GranBoard 3s" loading="lazy"></a><figcaption>Source “Bluetooth board” with a connected GranBoard 3s</figcaption></figure></div>
+<h3 id="bekannte-boards">Boards DartBridge recognizes</h3>
+<table class="stack"><thead><tr><th>Board</th><th>Tested</th></tr></thead><tbody>
+<tr><td>GranBoard 132 and 3s</td><td>with real boards</td></tr>
+<tr><td>DARTSLIVE HOME, SDB Smartboard, GUZ World, DartsBeat, Virtual Darts</td><td>with an adapter that behaves like the board</td></tr></tbody></table>
+<p>Your board is not listed? You can <a href="#anlernen">teach it to DartBridge</a>.</p>
+<h3 id="board-licht">Turn off the lights of a GranBoard</h3>
+<p>With <b>Turn off the board's lights</b>, DartBridge switches the light ring off after connecting.</p>
+<h3 id="auto-ziehen">Next player without pressing the button</h3>
+<p>If you play with dartcade or through the API simulation, DartBridge can end the turn after the 3rd dart by itself. Switch on <b>Remove darts automatically after the 3rd dart</b> and set the waiting time, for example 3 seconds.</p>
+<p class="note">While this is on, the board's miss signal is ignored, because the sensor often triggers when you pull the darts. Add a real miss with <b>Miss</b> in the web interface, or press the button on the board. This does not apply to phone apps.</p>
+<h2 id="autodarts">Autodarts</h2>
+<div class="two"><div><p>DartBridge reads the throws directly from the Autodarts computer on your home network.</p>
+<ol class="steps">
+<li>Under “Source”, choose <b>Autodarts</b>.</li>
+<li>If DartBridge runs on the same computer as Autodarts, there is nothing else to set.</li>
+<li>Otherwise open <b>Autodarts computer</b> and click <b>⟳ Search</b>. If nothing is found, choose “Enter another address …” and type in the address, for example <code>http://192.168.178.31:3180</code>.</li>
+<li>When it says <b>Ready – throw</b>, you can start.</li></ol>
+<p>The Stick and the Dial restart briefly for the search. This takes about 20 seconds.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/quelle-autodarts-en.webp target=_blank><img src="../anleitung-bilder/quelle-autodarts-en.webp" width="856" height="1234" alt="Source “Autodarts” with status, buttons and computer selection" loading="lazy"></a><figcaption>Source “Autodarts” with status, buttons and computer selection</figcaption></figure></div>
+<h3 id="autodarts-knoepfe">The buttons</h3>
+<table class="stack"><thead><tr><th>Button</th><th>What it does</th><th>When you need it</th></tr></thead><tbody>
+<tr><td>Start</td><td>switches detection on</td><td>after a stop</td></tr>
+<tr><td>Stop</td><td>switches detection off</td><td>during breaks or when you change the setup</td></tr>
+<tr><td>Reset</td><td>forgets the detected darts of the turn</td><td>when a dart was detected wrongly or removing the darts gets stuck</td></tr>
+<tr><td>Calibrate</td><td>measures the board again</td><td>when there are many errors. The board must be empty.</td></tr>
+<tr><td>Autodarts-Manager</td><td>opens the page of the Autodarts computer</td><td>for settings of Autodarts itself</td></tr></tbody></table>
+<p><b>Monitoring</b> starts Autodarts again if it stops by itself. If you pressed Stop yourself, it stays off.</p>
+<h2 id="anlernen">Teach DartBridge a new board</h2>
+<p>If DartBridge does not know your Bluetooth board yet, you can teach it. In quick mode this only takes a few minutes.</p>
+<figure class="shot big"><a href=../anleitung-bilder/anlernen-en.webp target=_blank><img src="../anleitung-bilder/anlernen-en.webp" width="1000" height="781" alt="DartBridge shows which segment to press next" loading="lazy"></a><figcaption>DartBridge shows which segment to press next</figcaption></figure>
+<ol class="steps">
+<li>Under “Source”, click <b>✨ Learn a new board</b> and choose your board from the list.</li>
+<li>Do not touch the board for a moment until DartBridge is ready.</li>
+<li>Choose <b>Quick</b> and press the 15 segments shown, one after the other, with your finger. DartBridge can often work out the rest from the pattern. If not, you teach the remaining segments one by one.</li>
+<li>In the test, press anywhere on the board and check that the right segment lights up.</li>
+<li>Enter a name, save the profile and choose <b>Use as source</b>.</li></ol>
+<p>If you like, you can then share the profile with others. You need a GitHub account for this.</p>
+<p>Some boards only send data when their own app has signed in. The <b>Pro recording</b> is made for this: DartBridge sits between the app and the board and learns the sign-in.</p>
+<nav class="pn"><a class="pv" href="#installieren"><small>Back</small>Install</a><a class="nx" href="#app"><small>Next</small>Connect an app</a></nav>
+</section>
+<section class="ch" id="app">
+<h1>Connect an app</h1>
+<p class="lead">The outputs are on the right of the web interface. You can switch on several at the same time.</p>
+<h2 id="welche-app">Which app with what?</h2>
+<table class="stack"><thead><tr><th>You play with</th><th>Output</th><th>Board model</th></tr></thead><tbody>
+<tr><td>GranDarts, GranBoard</td><td>Bluetooth board</td><td>GRANBOARD 132 or 3s</td></tr>
+<tr><td>DARTSLIVE Home</td><td>Bluetooth board</td><td>DARTSLIVE HOME</td></tr>
+<tr><td>DartsBeat Home</td><td>Bluetooth board</td><td>DartsBeat</td></tr>
+<tr><td>Guz World</td><td>Bluetooth board</td><td>GUZ World</td></tr>
+<tr><td>SDBplay 2</td><td>Bluetooth board</td><td>SDB Smartboard</td></tr>
+<tr><td>VDartsGame</td><td>Bluetooth board</td><td>Virtual Darts</td></tr>
+<tr><td>dartcade</td><td>dartcade</td><td>–</td></tr>
+<tr><td>Arcade Darts</td><td>API simulation</td><td>–</td></tr>
+<tr><td>n01, Lidarts, DartCounter in the browser</td><td>Keyboard input</td><td>–</td></tr></tbody></table>
+<h2 id="handy-apps">Apps on phones and tablets</h2>
+<div class="two"><div><p>DartBridge connects to the app via Bluetooth, just as your dartboard normally does.</p>
+<ol class="steps">
+<li>Switch on the output <b>Bluetooth board</b>.</li>
+<li>Under <b>Board model</b>, choose the board that matches your app. The matching apps are listed below it with links to the stores.</li>
+<li>Open the app and search for the board there, just like with a real one.</li>
+<li>When DartBridge says <b>App connected</b>, you can play.</li></ol>
+<p>Bluetooth always comes from the device DartBridge runs on. Your phone or tablet must be close to it.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-bluetooth-en.webp target=_blank><img src="../anleitung-bilder/ausgang-bluetooth-en.webp" width="788" height="1910" alt="Output “Bluetooth board” with board model and matching apps" loading="lazy"></a><figcaption>Output “Bluetooth board” with board model and matching apps</figcaption></figure></div>
+<h3 id="spielerwechsel">Next player</h3>
+<p>When you remove the darts with Autodarts, DartBridge automatically tells the app to switch to the next player. If you threw fewer than three darts, it fills up the missing ones as misses if the board model supports it. You can turn both off under “Advanced settings”.</p>
+<p>With a Bluetooth board as the source, press the button on the board as usual, or click <b>Darts removed</b>.</p>
+<h2 id="dartcade">dartcade</h2>
+<p>dartcade runs in the browser, also on iPhone and iPad. DartBridge needs internet access for it.</p>
+<ol class="steps">
+<li>Switch on the output <b>dartcade</b>. DartBridge shows a pairing code that is valid for 10 minutes.</li>
+<li>Open <a href="https://play.dartca.de">play.dartca.de</a> and sign in.</li>
+<li>Enter the code there under <b>Settings → Boards</b>.</li></ol>
+<p>The pairing is saved. <b>Pair again</b> in the settings gives you a new code.</p>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-web-en.webp target=_blank><img src="../anleitung-bilder/ausgang-web-en.webp" width="788" height="2302" alt="API simulation with the address for Arcade Darts, and dartcade with a pairing code" loading="lazy"></a><figcaption>API simulation with the address for Arcade Darts, and dartcade with a pairing code</figcaption></figure>
+<h2 id="arcade-darts">Arcade Darts</h2>
+<ol class="steps">
+<li>Switch on the output <b>API simulation (Autodarts compatible)</b>.</li>
+<li>Open <a href="https://arcadedarts.vercel.app/">Arcade Darts</a> in Chrome or Edge.</li>
+<li>In its “Settings”, enter the address shown by DartBridge as “Autodarts IP Address”, for example <code>192.168.178.40:3180</code>.</li>
+<li>If the browser asks for access to the local network, allow it.</li></ol>
+<p>The API simulation provides the throws in the same format as Autodarts on your home network. Other programs that understand this format get the throws this way too. <b>This does not work with the original autodarts.io.</b></p>
+<h3 id="browser">Which browser?</h3>
+<table class="stack"><thead><tr><th></th><th>Chrome, Edge</th><th>Firefox</th><th>Safari</th><th>iPhone, iPad</th></tr></thead><tbody>
+<tr><td>dartcade</td><td>yes</td><td>yes, from 128</td><td>yes, from 16.4</td><td>yes</td></tr>
+<tr><td>Arcade Darts</td><td>yes</td><td>only on the computer DartBridge runs on</td><td>no</td><td>no</td></tr></tbody></table>
+<h2 id="tastatur">Type in scores automatically</h2>
+<div class="two"><div><p>For scorers in the browser such as n01, Lidarts or DartCounter, DartBridge types the scores like a keyboard.</p>
+<ol class="steps">
+<li>Switch on the output <b>Keyboard input</b>.</li>
+<li>Choose the mode: <code>per_visit</code> types the total after the darts are removed, <code>per_dart</code> types every single dart.</li>
+<li>Click the input field in the scorer and throw.</li></ol>
+<p>Under “Only if window title contains”, enter part of the window title, for example <code>n01</code>. DartBridge then does not type into another window by accident.</p>
+<p>DartBridge must run on the computer you play on. Plug the Stick or Dial into this computer via USB. The window title field is not available there.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-tastatur-en.webp target=_blank><img src="../anleitung-bilder/ausgang-tastatur-en.webp" width="788" height="1084" alt="Settings of the keyboard input" loading="lazy"></a><figcaption>Settings of the keyboard input</figcaption></figure></div>
+<nav class="pn"><a class="pv" href="#quelle"><small>Back</small>Connect a source</a><a class="nx" href="#oberflaeche"><small>Next</small>Web interface</a></nav>
+</section>
+<section class="ch" id="oberflaeche">
+<h1>The web interface</h1>
+<p class="lead">This is where you set everything up. It works on computers, tablets and phones on the same Wi-Fi.</p>
+<figure class="shot big"><a href=../anleitung-bilder/oberflaeche-en.webp target=_blank><img src="../anleitung-bilder/oberflaeche-en.webp" width="1600" height="1030" alt="Source on the left, current turn and board in the middle, outputs on the right" loading="lazy"></a><figcaption>Source on the left, current turn and board in the middle, outputs on the right</figcaption></figure>
+<h2 id="kopfzeile">At the top</h2>
+<ul><li><b>“active” switch:</b> puts DartBridge to rest. Only the web interface keeps running. This is handy when a second device uses the same board.</li>
+<li><b>System:</b> updates, device settings and licenses.</li>
+<li><b>Language:</b> German or English. On the Stick and Dial, the display changes too.</li></ul>
+<h2 id="mitte">In the middle: turn and board</h2>
+<ul><li>The darts thrown and the total are at the top. With a Bluetooth board as the source and a phone app, you only see the last dart, because the app keeps the score.</li>
+<li>The numbered dots show where the darts are. With Autodarts, this is the exact point of impact.</li>
+<li>Tapping a segment simulates a throw. This is ideal for testing.</li>
+<li><b>Miss</b> enters a miss, <b>Darts removed</b> ends the turn.</li></ul>
+<h2 id="live-log">At the bottom: Live log</h2>
+<p>Open it when something does not work. You see every throw on its way from the board to the app. Errors are highlighted.</p>
+<h2 id="startbildschirm">Within reach on your phone</h2>
+<p>Save the address as a bookmark or add it to your home screen from the browser menu.</p>
+<nav class="pn"><a class="pv" href="#app"><small>Back</small>Connect an app</a><a class="nx" href="#geraete"><small>Next</small>Stick and Dial</a></nav>
+</section>
+<section class="ch" id="geraete">
+<h1>Stick and Dial</h1>
+<p class="lead">Both show hits, totals and status right on the device. All settings are also available in the web interface.</p>
+<div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-start-en.webp" width="480" height="480" alt="Dial, ready" loading="lazy"><figcaption>Dial, ready</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-treffer-en.webp" width="480" height="480" alt="A hit flies across" loading="lazy"><figcaption>A hit flies across</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-ziehen-en.webp" width="480" height="480" alt="Time to remove the darts" loading="lazy"><figcaption>Time to remove the darts</figcaption></figure></div>
+<h2 id="wlan">Connect to your Wi-Fi</h2>
+<div class="two"><div><ol class="steps">
+<li>After the installation, the device shows a QR code and the name of its own Wi-Fi network, for example “DartBridge-1A2B”.</li>
+<li>Scan the QR code with your phone and connect. If the phone reports “no internet”, stay connected anyway.</li>
+<li>The setup page opens. If it does not, open <code>http://192.168.4.1</code> in your browser.</li>
+<li>Choose your Wi-Fi, enter the password and press the green button to save and restart.</li>
+<li>Connect your phone to your normal Wi-Fi again and open <code>http://dartbridge.local</code>. If that does not work, use the address on the display.</li></ol>
+<p class="note">The Stick and Dial only support 2.4 GHz Wi-Fi. Most routers provide it alongside 5 GHz.</p></div>
+<figure class="phone"><a href=../anleitung-bilder/wlan-en.webp target=_blank><img src="../anleitung-bilder/wlan-en.webp" width="700" height="1225" alt="The setup page on a phone" loading="lazy"></a><figcaption>The setup page on a phone</figcaption></figure></div>
+<div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-wlan-en.webp" width="480" height="480" alt="QR code on the Dial" loading="lazy"><figcaption>QR code on the Dial</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-wlan-en.webp" width="640" height="344" alt="QR code on the Stick" loading="lazy"><figcaption>QR code on the Stick</figcaption></figure></div>
+<h2 id="dial-bedienen">Using the Dial</h2>
+<table class="stack"><thead><tr><th>On the knob</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Short press</td><td>darts removed, the turn is over</td></tr>
+<tr><td>Slightly longer press</td><td>opens the menu with source and output</td></tr>
+<tr><td>Turn in the menu</td><td>moves through the entries</td></tr>
+<tr><td>Short press in the menu</td><td>change or apply</td></tr>
+<tr><td>Longer press in the menu</td><td>back</td></tr>
+<tr><td>Hold for 5 seconds</td><td>erases the Wi-Fi settings. A countdown warns you, releasing cancels it.</td></tr></tbody></table>
+<div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-menue-en.webp" width="480" height="480" alt="Menu: source" loading="lazy"><figcaption>Menu: source</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-ausgang-en.webp" width="480" height="480" alt="Menu: output" loading="lazy"><figcaption>Menu: output</figcaption></figure></div>
+<h2 id="stick-bedienen">Using the Stick</h2>
+<p>The Stick has two buttons. Use <b>BOOT</b> to control it. The <b>RST</b> button restarts it.</p>
+<table class="stack"><thead><tr><th>BOOT button</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Press on the home screen</td><td>opens the menu with source and output</td></tr>
+<tr><td>Short press in the menu</td><td>next entry</td></tr>
+<tr><td>Long press in the menu</td><td>OK. The bar at the bottom turns green once you have held it long enough.</td></tr>
+<tr><td>Hold for 5 seconds</td><td>erases the Wi-Fi settings. Releasing cancels the countdown.</td></tr></tbody></table>
+<div class="dev wide"><figure class="flat"><img src="../anleitung-bilder/stick-start-en.webp" width="640" height="344" alt="Home screen" loading="lazy"><figcaption>Home screen</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-ziehen-en.webp" width="640" height="344" alt="After the 3rd dart" loading="lazy"><figcaption>After the 3rd dart</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-menue-en.webp" width="640" height="344" alt="Menu" loading="lazy"><figcaption>Menu</figcaption></figure></div>
+<h2 id="farben">What the colors mean</h2>
+<ul class="col">
+<li><i style="background:#1fbf4a"></i><b>Green</b> ready</li>
+<li><i style="background:#e0b000"></i><b>Yellow</b> remove the darts</li>
+<li><i class="bl" style="background:#e0b000"></i><b>Yellow, blinking</b> waiting for the app</li>
+<li><i class="bl" style="background:#2a6cf0"></i><b>Blue, blinking</b> connecting to the source or searching for Autodarts</li>
+<li><i style="background:#2a6cf0"></i><b>Blue</b> DartBridge is switched off</li>
+<li><i style="background:#d33"></i><b>Red</b> error, for example no Wi-Fi or Autodarts cannot be reached</li>
+<li><i class="bl" style="background:#9600dc"></i><b>Purple, blinking</b> Wi-Fi setup</li>
+<li><i style="background:#ff8a1f"></i><b>Orange</b> an update is running</li></ul>
+<p>On the Dial, the edge of the display lights up. The Stick has an LED and a bar on the display.</p>
+<h2 id="geraet-einstellen">Device settings</h2>
+<div class="two"><div><p>Under <b>System</b> at the top right you find:</p>
+<ul><li>brightness, status and blinking</li><li>on the Dial, the width of the status ring and the sensitivity of the knob</li><li>on the Stick, <b>Rotate display</b> if the USB plug is on the right</li><li><b>Change Wi-Fi</b> and <b>Restart</b></li><li><b>Factory reset:</b> erases everything, including the Wi-Fi settings. You then set the device up again.</li></ul></div>
+<figure class="shot"><a href=../anleitung-bilder/system-dial-en.webp target=_blank><img src="../anleitung-bilder/system-dial-en.webp" width="840" height="1820" alt="System menu on the Dial" loading="lazy"></a><figcaption>System menu on the Dial</figcaption></figure></div>
+<h2 id="gehaeuse">Case for the Stick</h2>
+<p>There is a case for the Stick that you can 3D print, in two parts and without screws. The print files and short instructions (in German) are in the <a href="https://github.com/hardy73/dartbridge-updates/tree/main/pc">DartBridge ZIP</a> in the folder <code>gehaeuse</code>. PETG is better than PLA because the buttons need to flex.</p>
+<nav class="pn"><a class="pv" href="#oberflaeche"><small>Back</small>Web interface</a><a class="nx" href="#anzeige"><small>Next</small>Board and display</a></nav>
+</section>
+<section class="ch" id="anzeige">
+<h1>Board and display</h1>
+<p class="lead">You can adjust the look and the colors of the drawn board.</p>
+<h2 id="design">Design and number ring</h2>
+<div class="two"><div><p>Click the <b>palette</b> icon next to the board. There you choose:</p>
+<ul><li><b>Board:</b> Light or Dark</li><li><b>Number ring:</b> one of the colors, or your own on the far right</li>
+<li><b>Status display:</b> how DartBridge shows its state. As a ring, through the color of the number ring, as a glow behind the board, as number ring and glow, or not at all.</li>
+<li><b>Blink:</b> blink, pulse or radar</li><li><b>Strength:</b> how wide or strong the status display is</li></ul>
+<p>The settings apply to the browser you make them in.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/board-menue-en.webp target=_blank><img src="../anleitung-bilder/board-menue-en.webp" width="502" height="778" alt="The menu at the board" loading="lazy"></a><figcaption>The menu at the board</figcaption></figure></div>
+<h2 id="display-anzeige">Status display on the Stick and Dial</h2>
+<p>For the display, set the status display under <b>System</b>. It does not depend on the browser.</p>
+<div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-start-en.webp" width="480" height="480" alt="Ring at the edge" loading="lazy"><figcaption>Ring at the edge</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-glow-en.webp" width="480" height="480" alt="Number ring + glow" loading="lazy"><figcaption>Number ring + glow</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-dunkel-en.webp" width="480" height="480" alt="Dark with a blue number ring" loading="lazy"><figcaption>Dark with a blue number ring</figcaption></figure></div>
+<h2 id="grossanzeige">Big view</h2>
+<p><b>⛶ Big view</b> only shows the board, darts and animations. It is ideal for a tablet next to the board. You can also open it directly: add <code>/#gross</code> to the address, for example <code>http://192.168.178.40:3190/#gross</code>.</p>
+<figure class="shot big"><a href=../anleitung-bilder/grossanzeige-en.webp target=_blank><img src="../anleitung-bilder/grossanzeige-en.webp" width="1400" height="973" alt="The big view on a tablet" loading="lazy"></a><figcaption>The big view on a tablet</figcaption></figure>
+<p>With the gear icon you can change the design here too, and decide whether tapping simulates a throw. Go back with the cross or the Esc key.</p>
+<nav class="pn"><a class="pv" href="#geraete"><small>Back</small>Stick and Dial</a><a class="nx" href="#updates"><small>Next</small>Updates</a></nav>
+</section>
+<section class="ch" id="updates">
+<h1>Updates</h1>
+<p class="lead">Your settings are kept with every update.</p>
+<h2 id="update-einspielen">Install an update</h2>
+<div class="two"><div><ol class="steps">
+<li>Open <b>System</b> at the top right and click <b>⬆ Install update …</b></li>
+<li>If there is a new version, you see what has changed. The list of changes is in German.</li>
+<li>Click <b>Download and install</b> and leave the window open until DartBridge is running again. Do not unplug the Stick or Dial.</li></ol>
+<p>Only your browser needs internet access for this, not the Stick or Dial.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/update-en.webp target=_blank><img src="../anleitung-bilder/update-en.webp" width="960" height="1504" alt="The update window" loading="lazy"></a><figcaption>The update window</figcaption></figure></div>
+<h2 id="automatisch">Automatic updates on the computer</h2>
+<p>On a computer, DartBridge looks for a new version when it starts and installs it by itself. It then shows you the changes. You can turn this off under <b>System → Automatic updates</b>. The Stick and Dial do not update by themselves.</p>
+<h2 id="kanal">Stable or Beta</h2>
+<p>Choose the channel in the update window:</p>
+<ul><li><b>Stable</b> is the default and only gets approved versions.</li>
+<li><b>Beta</b> gets new versions earlier. They may still contain errors.</li></ul>
+<p>If you switch from Beta back to Stable, you keep your version until Stable has a newer one.</p>
+<h2 id="notfall">Update interrupted?</h2>
+<p>If the web interface of the Stick or Dial is damaged afterwards, the device shows an emergency page by itself. You can always reach it at <code>http://dartbridge.local/notfall</code>. Load the latest version again there. Settings and Wi-Fi are kept.</p>
+<nav class="pn"><a class="pv" href="#anzeige"><small>Back</small>Board and display</a><a class="nx" href="#hilfe"><small>Next</small>Troubleshooting</a></nav>
+</section>
+<section class="ch" id="hilfe">
+<h1>Troubleshooting</h1>
+<p class="lead">Pick what you see. The first tip often solves it.</p>
+<h2 id="hilfe-app">App</h2>
+<details id="app-findet-nicht"><summary>The app does not find the board</summary><ul>
+<li>Is the output <b>Bluetooth board</b> switched on in DartBridge, and is the switch at the top set to <b>active</b>?</li>
+<li>Does the <b>board model</b> match the app? See the <a href="#welche-app">table</a>.</li>
+<li>Bluetooth must be on, and the app needs permission to use it. On Android, some apps also ask for your location.</li>
+<li>Move your phone closer to the device DartBridge runs on.</li>
+<li>Close the app completely and open it again.</li>
+<li>On Windows, the Bluetooth adapter must be able to act as a board. Check this with <b>DartBridge Bluetooth test</b> in the Start menu.</li></ul></details>
+<details id="app-bricht-ab"><summary>The app connects and drops the connection right away</summary><ul>
+<li>Try a second time. With some apps, only the second attempt works.</li>
+<li>On a Mac: check whether a window is waiting for you to confirm the connection.</li>
+<li>On Linux and Raspberry Pi: run the <a href="#linux">installation command</a> again. It sets up Bluetooth correctly.</li></ul></details>
+<details id="app-keine-treffer"><summary>The app is connected, but no hits arrive</summary><ul>
+<li>Tap a segment in the web interface. If this throw arrives, the problem is the source. If not, it is the connection to the app.</li>
+<li>Disconnect the app and connect it again.</li>
+<li>Open the <a href="#live-log">Live log</a> and throw a dart. You can see how far it gets.</li></ul></details>
+<details id="arcade-verbindet-nicht"><summary>Arcade Darts cannot connect</summary><ul>
+<li>Use Chrome or Edge. It does not work with Safari, iPhone or iPad.</li>
+<li>Allow access to the local network. If you declined it, change this with the icon to the left of the address in the browser.</li>
+<li>Check the address including the port. DartBridge shows it at the API simulation.</li></ul></details>
+<details id="dartcade-code"><summary>dartcade does not accept the code</summary><p>A code is valid for 10 minutes. Get a new one in DartBridge. DartBridge needs an internet connection for this.</p></details>
+<h2 id="hilfe-board">Board and Autodarts</h2>
+<details id="board-nicht-gefunden"><summary>DartBridge does not find my Bluetooth board</summary><ul>
+<li>Is the board still connected to an app? Then DartBridge cannot see it. Close the app or turn off Bluetooth on your phone.</li>
+<li>Switch the board off and on and search again.</li>
+<li>Move the board and DartBridge closer together.</li>
+<li>If DartBridge does not know the board, <a href="#anlernen">teach it</a>.</li></ul></details>
+<details id="miss-beim-ziehen"><summary>A miss is counted when I remove the darts</summary><p>The sensor in the board reacts to your hand. With dartcade and the API simulation, switch on <a href="#auto-ziehen">automatic removal</a>. DartBridge then ignores the board's miss signal.</p></details>
+<details id="autodarts-nicht-gefunden"><summary>Autodarts is not found</summary><ul>
+<li>Both devices must be on the same network, not on the guest Wi-Fi.</li>
+<li>Is Autodarts running? Open the address of the Autodarts computer in your browser with <code>:3180</code> at the end.</li>
+<li>Enter the address by hand, see <a href="#autodarts">Autodarts</a>.</li></ul></details>
+<details id="falsch-erkannt"><summary>Autodarts detects darts wrongly</summary><p>Press <b>Reset</b> to discard the turn. If it happens more often, remove all darts and press <b>Calibrate</b>. Autodarts does the detection, DartBridge only passes it on.</p></details>
+<h2 id="hilfe-geraet">Web interface, Stick and Dial</h2>
+<details id="handy-erreicht-nicht"><summary>I cannot open the web interface on my phone</summary><ul>
+<li><code>localhost</code> only works on the computer itself. On your phone, use the computer's IP address and <code>:3190</code>.</li>
+<li>Phone and computer must be on the same Wi-Fi.</li>
+<li>On Windows: run the setup again and tick the access from phone and tablet.</li>
+<li>With the Stick and Dial: use the address on the display instead of <code>dartbridge.local</code>.</li></ul></details>
+<details id="alte-seite"><summary>After an update, the page looks the same as before</summary><p>The browser still shows the old page. Reload it. If that does not help, close the tab and open it again. This applies especially to phones.</p></details>
+<details id="wlan-klappt-nicht"><summary>The Stick or Dial does not connect to the Wi-Fi</summary><ul>
+<li>Check the password, including upper and lower case.</li>
+<li>The Wi-Fi must support 2.4 GHz.</li>
+<li>Hold the BOOT button or the knob for 5 seconds. The <a href="#wlan">setup</a> then starts again.</li></ul></details>
+<details id="usb-nicht-erkannt"><summary>The installation page does not find the Stick or Dial</summary><ul>
+<li>Use Chrome or Edge on a computer. Safari, phones and tablets cannot do this.</li>
+<li>Hold <b>BOOT</b> before you plug the device in.</li>
+<li>Try another cable. Some cables only charge and carry no data.</li></ul></details>
+<h2 id="fehler-melden">Still stuck?</h2>
+<p>Report the problem on <a href="https://github.com/hardy73/dartbridge-install/issues">GitHub</a>. It helps if you include:</p>
+<ul><li>the version, shown at the top next to “DartBridge”</li><li>what DartBridge runs on, and which board and app you use</li><li>what you did and what happened</li><li>the relevant lines from the Live log</li></ul>
+<p class="note">GitHub is public. Do not include passwords or pairing codes. The Stick and Dial offer a debug report under System. Read through it before you publish any of it.</p>
+<nav class="pn"><a class="pv" href="#updates"><small>Back</small>Updates</a><a class="nx" href="#bastler"><small>Next</small>For makers</a></nav>
+</section>
+<section class="ch" id="bastler">
+<h1>For makers</h1>
+<p class="lead">You can also connect DartBridge to your own programs and your smart home.</p>
+<h2 id="webhook">Webhook</h2>
+<p>Switch on the output <b>Webhook</b> and enter one or more addresses. DartBridge sends a message there with every throw and when the darts are removed. You can use it to control Home Assistant, Node-RED or WLED, for example.</p>
+<h2 id="live-daten">Live data</h2>
+<p>At <code>ws://&lt;address&gt;:3190/ws</code> you receive all events as JSON right away. A throw looks like this:</p>
+<div class="code"><button type="button" class="cp">Copy</button><pre><code>{"type":"dart","index":1,"turn":4,
+ "dart":{"number":20,"multiplier":3,"bed":"triple","score":60,"name":"T20"}}</code></pre></div>
+<p>On the Stick and Dial, leave out <code>:3190</code>. They allow at most three connections at the same time, and open browser windows count too.</p>
+<h2 id="wuerfe-senden">Send throws</h2>
+<p>Your own programs can send throws to DartBridge:</p>
+<div class="code"><button type="button" class="cp">Copy</button><pre><code>curl -X POST http://localhost:3190/api/input \
+  -H "Content-Type: application/json" \
+  -d '{"type":"dart","name":"T20"}'</code></pre></div>
+<p>Use <code>{"type":"takeout"}</code> to end the turn.</p>
+<h2 id="vorlagen">Templates for the keyboard</h2>
+<p>You can use these placeholders in the templates of the keyboard input:</p>
+<table class="stack"><thead><tr><th>Placeholder</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>{total}</code></td><td>total of the turn</td></tr>
+<tr><td><code>{score}</code></td><td>points of the dart</td></tr>
+<tr><td><code>{name}</code></td><td>segment, for example T20</td></tr>
+<tr><td><code>{number}</code>, <code>{multiplier}</code></td><td>number and factor of the segment</td></tr>
+<tr><td><code>{enter}</code>, <code>{tab}</code>, <code>{space}</code>, <code>{backspace}</code>, <code>{esc}</code></td><td>keys</td></tr></tbody></table>
+<h2 id="protokolle">Logs on the computer</h2>
+<ul><li><b>Linux and Raspberry Pi:</b> <code>journalctl -u dartbridge -f</code></li><li><b>Mac:</b> menu bar → Show log</li><li><b>Windows:</b> Start menu → DartBridge with console (troubleshooting)</li></ul>
+<h2 id="lizenz">License</h2>
+<p>© Dirk Hartmann. DartBridge is free to use, also for clubs, pubs and companies. Redistribution and modification are not permitted. The <a href="https://github.com/hardy73/dartbridge-install/blob/main/LICENSE.txt">license</a> and the <a href="https://github.com/hardy73/dartbridge-updates/blob/main/licenses.txt">licenses of the libraries used</a> apply.</p>
+<p>DartBridge is an independent project and is not affiliated with the manufacturers mentioned. Trademarks belong to their respective owners. The terms of use of the respective providers continue to apply to apps and boards. Please observe them, especially for commercial use.</p>
+<nav class="pn"><a class="pv" href="#hilfe"><small>Back</small>Troubleshooting</a></nav>
+</section>
+<footer>Describes the stable version. As of 25 December 2026, version 0.54.9 · © Dirk Hartmann</footer>
+</main></div>
+<script src="../anleitung-bilder/seite.js"></script>
+</body>
+</html>
