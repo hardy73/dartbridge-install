@@ -1,7 +1,12 @@
 """Lädt DartBridge aus dem Stable-Kanal, prüft die SHA-256 und gibt die Version aus: fetch-stable.py [Ziel.zip]"""
-import hashlib, json, sys, urllib.request
+import hashlib, json, sys, time, urllib.request
 BASE = "https://raw.githubusercontent.com/hardy73/dartbridge-updates/main/"
-get = lambda p: urllib.request.urlopen(BASE + p, timeout=60).read()
+def get(p, tries=6):                              # GitHub ist manchmal kurz überlastet (503) – dann nochmal versuchen
+    for i in range(tries):
+        try: return urllib.request.urlopen(BASE + p, timeout=60).read()
+        except OSError:
+            if i == tries - 1: raise
+            time.sleep(5 * (i + 1))
 j = json.loads(get("latest.json"))
 e = j.get("pc") or j["pi"]                       # bis 0.54.0 hieß der Eintrag „pi“
 if len(sys.argv) > 1:
