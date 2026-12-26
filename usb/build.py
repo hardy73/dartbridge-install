@@ -1,13 +1,23 @@
 """Baut DartBridge-Stick-USB.zip und DartBridge-Dial-USB.zip aus dem Stable-Kanal: build.py <Zielordner>"""
-import hashlib, json, sys, urllib.request, zipfile
+import time, hashlib, json, sys, urllib.request, zipfile
 from pathlib import Path
 BASE = "https://raw.githubusercontent.com/hardy73/dartbridge-updates/main/"
 HERE, out = Path(__file__).resolve().parent, Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 
 
+def load(url):
+    for i in range(6):                       # GitHub antwortet manchmal kurz mit 503 – dann nochmal versuchen
+        try:
+            return urllib.request.urlopen(url, timeout=120).read()
+        except OSError:
+            if i == 5:
+                raise
+            time.sleep(10 * (i + 1))
+
+
 def get(path, sha=None):
-    d = urllib.request.urlopen(BASE + path, timeout=120).read()
+    d = load(BASE + path)
     if sha and hashlib.sha256(d).hexdigest() != sha:
         sys.exit(f"Prüfsumme falsch: {path}")
     return d
