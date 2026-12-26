@@ -170,7 +170,7 @@
 <li>Open the app and search for the board there, just like with a real one.<br><b>Guz World:</b> In the app, go to <b>Settings</b> and tap <b>Connect</b>. Only then does it open the Bluetooth connection.</li>
 <li>When DartBridge says <b>App connected</b>, you can play.</li></ol>
 <p>Bluetooth always comes from the device DartBridge runs on. Your phone or tablet must be close to it.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/ausgang-bluetooth-en.webp target=_blank><img src="../anleitung-bilder/ausgang-bluetooth-en.webp" width="788" height="1910" alt="Output “Bluetooth board” with board model and matching apps" loading="lazy"></a><figcaption>Output “Bluetooth board” with board model and matching apps</figcaption></figure></div>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-bluetooth-en.webp target=_blank><img src="../anleitung-bilder/ausgang-bluetooth-en.webp" width="788" height="1064" alt="Output “Bluetooth board” with board model and matching apps" loading="lazy"></a><figcaption>Output “Bluetooth board” with board model and matching apps</figcaption></figure></div>
 <h3 id="spielerwechsel">Next player</h3>
 <p>When you remove the darts with Autodarts, DartBridge automatically tells the app to switch to the next player. If you threw fewer than three darts, it fills up the missing ones as misses if the board model supports it. You can turn both off under “Advanced settings”.</p>
 <p>With a Bluetooth board as the source, press the button on the board as usual, or click <b>Darts removed</b>.</p>
@@ -181,7 +181,7 @@
 <li>Open <a href="https://play.dartca.de">play.dartca.de</a> and sign in.</li>
 <li>Enter the code there under <b>Settings → Boards</b>.</li></ol>
 <p>The pairing is saved. <b>Pair again</b> in the settings gives you a new code.</p>
-<figure class="shot"><a href=../anleitung-bilder/ausgang-web-en.webp target=_blank><img src="../anleitung-bilder/ausgang-web-en.webp" width="788" height="2302" alt="API simulation with the address for Arcade Darts, and dartcade with a pairing code" loading="lazy"></a><figcaption>API simulation with the address for Arcade Darts, and dartcade with a pairing code</figcaption></figure>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-web-en.webp target=_blank><img src="../anleitung-bilder/ausgang-web-en.webp" width="788" height="1802" alt="API simulation with the address for Arcade Darts, and dartcade with a pairing code" loading="lazy"></a><figcaption>API simulation with the address for Arcade Darts, and dartcade with a pairing code</figcaption></figure>
 <h2 id="arcade-darts">Arcade Darts</h2>
 <ol class="steps">
 <li>Switch on the output <b>API simulation (Autodarts compatible)</b>.</li>
@@ -240,20 +240,27 @@
 <h2 id="dial-bedienen">Using the Dial</h2>
 <table class="stack"><thead><tr><th>On the knob</th><th>What happens</th></tr></thead><tbody>
 <tr><td>Short press</td><td>darts removed, the turn is over</td></tr>
+<tr><td>Double click</td><td>Autodarts: reset. Bluetooth board: add a miss</td></tr>
+<tr><td>Triple click</td><td>Autodarts: calibrate, only with no darts in the board</td></tr>
 <tr><td>Slightly longer press</td><td>opens the menu with source and output</td></tr>
 <tr><td>Turn in the menu</td><td>moves through the entries</td></tr>
 <tr><td>Short press in the menu</td><td>change or apply</td></tr>
 <tr><td>Longer press in the menu</td><td>back</td></tr>
 <tr><td>Hold for 5 seconds</td><td>erases the Wi-Fi settings. A countdown warns you, releasing cancels it.</td></tr></tbody></table>
 <p>While you press, the status display fills up in blue. When it turns green, you have pressed long enough and can release the knob.</p>
+<p>You can also <a href="#knopf-belegen">change what the knob does</a>.</p>
 <div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-menue-en.webp" width="480" height="480" alt="Menu: source" loading="lazy"><figcaption>Menu: source</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-ausgang-en.webp" width="480" height="480" alt="Menu: output" loading="lazy"><figcaption>Menu: output</figcaption></figure></div>
 <h2 id="stick-bedienen">Using the Stick</h2>
 <p>The Stick has two buttons. Use <b>BOOT</b> to control it. The <b>RST</b> button restarts it.</p>
 <table class="stack"><thead><tr><th>BOOT button</th><th>What happens</th></tr></thead><tbody>
 <tr><td>Press on the home screen</td><td>opens the menu with source and output</td></tr>
+<tr><td>Double click</td><td>Autodarts: reset. Bluetooth board: add a miss</td></tr>
+<tr><td>Triple click</td><td>Autodarts: calibrate, only with no darts in the board</td></tr>
+<tr><td>Long press on the home screen</td><td>darts removed, the turn is over</td></tr>
 <tr><td>Short press in the menu</td><td>next entry</td></tr>
 <tr><td>Long press in the menu</td><td>OK. The bar at the bottom turns green once you have held it long enough.</td></tr>
 <tr><td>Hold for 5 seconds</td><td>erases the Wi-Fi settings. Releasing cancels the countdown.</td></tr></tbody></table>
+<p>You can also <a href="#knopf-belegen">change what the button does</a>.</p>
 <div class="dev wide"><figure class="flat"><img src="../anleitung-bilder/stick-start-en.webp" width="640" height="344" alt="Home screen" loading="lazy"><figcaption>Home screen</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-ziehen-en.webp" width="640" height="344" alt="After the 3rd dart" loading="lazy"><figcaption>After the 3rd dart</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-menue-en.webp" width="640" height="344" alt="Menu" loading="lazy"><figcaption>Menu</figcaption></figure></div>
 <h2 id="farben">What the colors mean</h2>
 <ul class="col">
@@ -270,6 +277,10 @@
 <div class="two"><div><p>Under <b>System</b> at the top right you find:</p>
 <ul><li>brightness, status and blinking</li><li>on the Dial, the width of the status ring and the sensitivity of the knob</li><li>on the Stick, <b>Rotate display</b> if the USB plug is on the right</li><li><b>Change Wi-Fi</b> and <b>Restart</b></li><li><b>Factory reset:</b> erases everything, including the Wi-Fi settings. You then set the device up again.</li></ul></div>
 <figure class="shot"><a href=../anleitung-bilder/system-dial-en.webp target=_blank><img src="../anleitung-bilder/system-dial-en.webp" width="840" height="1820" alt="System menu on the Dial" loading="lazy"></a><figcaption>System menu on the Dial</figcaption></figure></div>
+<h3 id="knopf-belegen">Choose the button functions</h3>
+<p>Under <b>System</b> → <b>Button functions</b> you choose what single click, double click, triple click and hold do on the home screen, separately for Autodarts and Bluetooth boards. On the Dial, turning the knob can also change the brightness.</p>
+<p>You can also choose Start / Stop for Autodarts, reconnect the board, show the IP address, turn the display off and turn DartBridge off. If the display is dark, the next press turns it back on.</p>
+<p class="note">If double or triple click is assigned, a single click responds about 0.3 seconds later. Set both to <b>nothing</b> if that bothers you.</p>
 <h2 id="gehaeuse">Case for the Stick</h2>
 <p>There is a case for the Stick that you can 3D print, in two parts and without screws. The print files and short instructions (in German) are in the <a href="https://github.com/hardy73/dartbridge-updates/tree/main/pc">DartBridge ZIP</a> in the folder <code>gehaeuse</code>. PETG is better than PLA because the buttons need to flex.</p>
 <nav class="pn"><a class="pv" href="#oberflaeche"><small>Back</small>Web interface</a><a class="nx" href="#anzeige"><small>Next</small>Board and display</a></nav>
@@ -277,13 +288,28 @@
 <section class="ch" id="anzeige">
 <h1>Board and display</h1>
 <p class="lead">You can adjust the look and the colors of the drawn board.</p>
-<h2 id="design">Design and number ring</h2>
+<h2 id="design">Board design</h2>
 <div class="two"><div><p>Click the <b>palette</b> icon next to the board. There you choose:</p>
-<ul><li><b>Board:</b> Light or Dark</li><li><b>Number ring:</b> one of the colors, or your own on the far right</li>
+<ul><li><b>Board:</b> one of nine templates</li><li><b>Number ring:</b> one of the colors, or your own with the plus. Turn on <b>Numbers in a different color</b> to set the ring and the numbers separately. You also choose the number font here.</li>
+<li><b>Segment colors:</b> edge, light and dark segments, red, green and wire</li><li><b>Texts and logo:</b> what is shown in the black ring, each text with its own font</li>
 <li><b>Status display:</b> how DartBridge shows its state. As a ring, through the color of the number ring, as a glow behind the board, as number ring and glow, or not at all.</li>
 <li><b>Blink:</b> blink, pulse or radar</li><li><b>Strength:</b> how wide or strong the status display is</li></ul>
-<p>The settings apply to the browser you make them in.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/board-menue-en.webp target=_blank><img src="../anleitung-bilder/board-menue-en.webp" width="502" height="778" alt="The menu at the board" loading="lazy"></a><figcaption>The menu at the board</figcaption></figure></div>
+<p>The design applies to all devices. The Dial and Stick use the colors, but not the texts, logos and fonts. The status display only applies to the browser you set it in.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/board-menue-en.webp target=_blank><img src="../anleitung-bilder/board-menue-en.webp" width="582" height="1608" alt="The menu at the board" loading="lazy"></a><figcaption>The menu at the board</figcaption></figure></div>
+<h3 id="stile">Your own styles</h3>
+<p>After changing something, click <b>Save as new style</b> and enter a name. The style then appears at the top with a preview. A green dot shows that it is your own. You can save up to 12 styles.</p>
+<ul><li>You can overwrite, rename, copy and delete your own styles. Clicking one restores everything: colors, texts, fonts and logos.</li>
+<li>A template only changes the colors. You can copy templates and delete all except Light and Dark.</li>
+<li><b>Restore</b> brings back all deleted templates. Your own styles stay as they are.</li></ul>
+<p>With <b>New window</b> you open the board designer with a large board.</p>
+<h3 id="logo">Your own logo</h3>
+<p>Under <b>Texts and logo</b>, set a slot to <b>Logo</b> and click <b>Import your own logo</b>. In the editor you remove the background, crop, erase or rotate the image. Then adjust size, rotation and position.</p>
+<h2 id="stylus">Your design in Autodarts</h2>
+<p>With the browser extension <b>Stylus</b>, your design also appears on the drawn board in Autodarts.</p>
+<ol class="steps"><li>Click the palette icon and open <b>Use in Autodarts</b>.</li><li>Get Stylus with the first button. The link matches your browser.</li>
+<li>Click <b>Install style</b> and confirm in Stylus.</li><li>Reload Autodarts. It must show the drawn board, not the camera.</li></ol>
+<p>You can change almost all values in Stylus too. They then only apply to Autodarts. You change the logo image in DartBridge.</p>
+<p class="note">The style only changes the look in your browser. It is not made by Autodarts, and you use it at your own risk.</p>
 <h2 id="display-anzeige">Status display on the Stick and Dial</h2>
 <p>For the display, set the status display under <b>System</b>. It does not depend on the browser.</p>
 <div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-start-en.webp" width="480" height="480" alt="Ring at the edge" loading="lazy"><figcaption>Ring at the edge</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-glow-en.webp" width="480" height="480" alt="Number ring + glow" loading="lazy"><figcaption>Number ring + glow</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-dunkel-en.webp" width="480" height="480" alt="Dark with a blue number ring" loading="lazy"><figcaption>Dark with a blue number ring</figcaption></figure></div>
@@ -302,7 +328,7 @@
 <li>If there is a new version, you see what has changed. The list of changes is in German.</li>
 <li>Click <b>Download and install</b> and leave the window open until DartBridge is running again. Do not unplug the Stick or Dial.</li></ol>
 <p>Only your browser needs internet access for this, not the Stick or Dial.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/update-en.webp target=_blank><img src="../anleitung-bilder/update-en.webp" width="960" height="1504" alt="The update window" loading="lazy"></a><figcaption>The update window</figcaption></figure></div>
+<figure class="shot"><a href=../anleitung-bilder/update-en.webp target=_blank><img src="../anleitung-bilder/update-en.webp" width="960" height="1664" alt="The update window" loading="lazy"></a><figcaption>The update window</figcaption></figure></div>
 <h2 id="automatisch">Automatic updates on the computer</h2>
 <p>On a computer, DartBridge looks for a new version when it starts and installs it by itself. It then shows you the changes. You can turn this off under <b>System → Automatic updates</b>. The Stick and Dial do not update by themselves.</p>
 <h2 id="kanal">Stable or Beta</h2>
@@ -403,7 +429,7 @@
 <p>DartBridge is an independent project and is not affiliated with the manufacturers mentioned. Trademarks belong to their respective owners. The terms of use of the respective providers continue to apply to apps and boards. Please observe them, especially for commercial use.</p>
 <nav class="pn"><a class="pv" href="#hilfe"><small>Back</small>Troubleshooting</a></nav>
 </section>
-<footer>Describes the stable version. As of 25 December 2026, version 0.54.12 · © Dirk Hartmann</footer>
+<footer>Describes the stable version. As of 26 December 2026, version 0.57.0 · © Dirk Hartmann</footer>
 </main></div>
 <script src="../anleitung-bilder/seite.js"></script>
 </body>

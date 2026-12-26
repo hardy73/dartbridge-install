@@ -181,7 +181,7 @@
 <li><a href="https://play.dartca.de">play.dartca.de</a> öffnen und anmelden.</li>
 <li>Dort unter <b>Settings → Boards</b> den Code eingeben.</li></ol>
 <p>Die Kopplung bleibt gespeichert. Mit <b>Neu koppeln</b> in den Einstellungen holst du einen neuen Code.</p>
-<figure class="shot"><a href=../anleitung-bilder/ausgang-web-de.webp target=_blank><img src="../anleitung-bilder/ausgang-web-de.webp" width="788" height="2336" alt="API-Simulation mit Adresse für Arcade Darts und dartcade mit Kopplungscode" loading="lazy"></a><figcaption>API-Simulation mit Adresse für Arcade Darts und dartcade mit Kopplungscode</figcaption></figure>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-web-de.webp target=_blank><img src="../anleitung-bilder/ausgang-web-de.webp" width="788" height="1836" alt="API-Simulation mit Adresse für Arcade Darts und dartcade mit Kopplungscode" loading="lazy"></a><figcaption>API-Simulation mit Adresse für Arcade Darts und dartcade mit Kopplungscode</figcaption></figure>
 <h2 id="arcade-darts">Arcade Darts</h2>
 <ol class="steps">
 <li>Den Ausgang <b>API-Simulation (Autodarts kompatibel)</b> einschalten.</li>
@@ -201,7 +201,7 @@
 <li>Im Zähler das Eingabefeld anklicken und werfen.</li></ol>
 <p>Trage bei „Nur wenn Fenstertitel enthält“ einen Teil des Fenstertitels ein, zum Beispiel <code>n01</code>. Dann tippt DartBridge nicht versehentlich in ein anderes Fenster.</p>
 <p>DartBridge muss dafür auf dem Computer laufen, an dem du spielst. Stick oder Dial steckst du per USB an diesen Computer. Das Feld für den Fenstertitel gibt es dort nicht.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/ausgang-tastatur-de.webp target=_blank><img src="../anleitung-bilder/ausgang-tastatur-de.webp" width="788" height="1864" alt="Einstellungen der Tastatur-Eingabe" loading="lazy"></a><figcaption>Einstellungen der Tastatur-Eingabe</figcaption></figure></div>
+<figure class="shot"><a href=../anleitung-bilder/ausgang-tastatur-de.webp target=_blank><img src="../anleitung-bilder/ausgang-tastatur-de.webp" width="788" height="1084" alt="Einstellungen der Tastatur-Eingabe" loading="lazy"></a><figcaption>Einstellungen der Tastatur-Eingabe</figcaption></figure></div>
 <nav class="pn"><a class="pv" href="#quelle"><small>Zurück</small>Quelle verbinden</a><a class="nx" href="#oberflaeche"><small>Weiter</small>Weboberfläche</a></nav>
 </section>
 <section class="ch" id="oberflaeche">
@@ -240,20 +240,27 @@
 <h2 id="dial-bedienen">Dial bedienen</h2>
 <table class="stack"><thead><tr><th>Am Knopf</th><th>Was passiert</th></tr></thead><tbody>
 <tr><td>Kurz drücken</td><td>Darts gezogen, die Aufnahme ist beendet</td></tr>
+<tr><td>Doppelklick</td><td>Autodarts: Reset. Bluetooth-Board: Miss eintragen</td></tr>
+<tr><td>Dreifachklick</td><td>Autodarts: Kalibrieren, nur ohne Darts im Board</td></tr>
 <tr><td>Etwas länger drücken</td><td>öffnet das Menü mit Quelle und Ausgang</td></tr>
 <tr><td>Im Menü drehen</td><td>blättert durch die Einträge</td></tr>
 <tr><td>Im Menü kurz drücken</td><td>ändern oder übernehmen</td></tr>
 <tr><td>Im Menü länger drücken</td><td>zurück</td></tr>
 <tr><td>5 Sekunden halten</td><td>löscht die WLAN-Daten. Ein Countdown warnt dich, loslassen bricht ab.</td></tr></tbody></table>
 <p>Beim Drücken läuft die Statusanzeige blau hoch. Wird sie grün, war es lang genug und du kannst loslassen.</p>
+<p>Du kannst den Knopf auch <a href="#knopf-belegen">anders belegen</a>.</p>
 <div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-menue-de.webp" width="480" height="480" alt="Menü: Quelle" loading="lazy"><figcaption>Menü: Quelle</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-ausgang-de.webp" width="480" height="480" alt="Menü: Ausgang" loading="lazy"><figcaption>Menü: Ausgang</figcaption></figure></div>
 <h2 id="stick-bedienen">Stick bedienen</h2>
 <p>Der Stick hat zwei Tasten. Zum Bedienen nimmst du <b>BOOT</b>. Die Taste <b>RST</b> startet ihn neu.</p>
 <table class="stack"><thead><tr><th>Taste BOOT</th><th>Was passiert</th></tr></thead><tbody>
 <tr><td>Auf der Startseite drücken</td><td>öffnet das Menü mit Quelle und Ausgang</td></tr>
+<tr><td>Doppelklick</td><td>Autodarts: Reset. Bluetooth-Board: Miss eintragen</td></tr>
+<tr><td>Dreifachklick</td><td>Autodarts: Kalibrieren, nur ohne Darts im Board</td></tr>
+<tr><td>Auf der Startseite lang drücken</td><td>Darts gezogen, die Aufnahme ist beendet</td></tr>
 <tr><td>Im Menü kurz drücken</td><td>weiter zum nächsten Eintrag</td></tr>
 <tr><td>Im Menü lang drücken</td><td>OK. Der Balken unten wird grün, sobald es lang genug war.</td></tr>
 <tr><td>5 Sekunden halten</td><td>löscht die WLAN-Daten. Loslassen bricht den Countdown ab.</td></tr></tbody></table>
+<p>Du kannst die Taste auch <a href="#knopf-belegen">anders belegen</a>.</p>
 <div class="dev wide"><figure class="flat"><img src="../anleitung-bilder/stick-start-de.webp" width="640" height="344" alt="Startseite" loading="lazy"><figcaption>Startseite</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-ziehen-de.webp" width="640" height="344" alt="Nach dem 3. Dart" loading="lazy"><figcaption>Nach dem 3. Dart</figcaption></figure><figure class="flat"><img src="../anleitung-bilder/stick-menue-de.webp" width="640" height="344" alt="Menü" loading="lazy"><figcaption>Menü</figcaption></figure></div>
 <h2 id="farben">Was die Farben bedeuten</h2>
 <ul class="col">
@@ -270,6 +277,10 @@
 <div class="two"><div><p>Oben rechts unter <b>System</b> findest du:</p>
 <ul><li>Helligkeit, Status und Blinken</li><li>beim Dial die Breite des Statusrings und die Empfindlichkeit des Drehknopfs</li><li>beim Stick <b>Display drehen</b>, wenn der USB-Stecker rechts sitzt</li><li><b>WLAN ändern</b> und <b>Neustart</b></li><li><b>Werkseinstellungen:</b> löscht alles, auch das WLAN. Danach richtest du das Gerät neu ein.</li></ul></div>
 <figure class="shot"><a href=../anleitung-bilder/system-dial-de.webp target=_blank><img src="../anleitung-bilder/system-dial-de.webp" width="840" height="1820" alt="System-Menü beim Dial" loading="lazy"></a><figcaption>System-Menü beim Dial</figcaption></figure></div>
+<h3 id="knopf-belegen">Knopf belegen</h3>
+<p>Unter <b>System</b> → <b>Knopf-Belegung</b> legst du fest, was Einfachklick, Doppelklick, Dreifachklick und Halten auf der Startseite machen, getrennt für Autodarts und Bluetooth-Board. Beim Dial kann außerdem das Drehen die Helligkeit ändern.</p>
+<p>Zur Auswahl stehen auch Start / Stop für Autodarts, Board neu verbinden, IP-Adresse anzeigen, Display aus und DartBridge aus. Ist das Display dunkel, schaltet es der nächste Druck wieder ein.</p>
+<p class="note">Sind Doppel- oder Dreifachklick belegt, reagiert der Einfachklick etwa 0,3 Sekunden später. Stelle beide auf <b>nichts</b>, wenn dich das stört.</p>
 <h2 id="gehaeuse">Gehäuse für den Stick</h2>
 <p>Zum Stick gibt es ein Gehäuse für den 3D-Drucker, zweiteilig und ohne Schrauben. Die Druckdateien und eine kurze Druckanleitung liegen in der <a href="https://github.com/hardy73/dartbridge-updates/tree/main/pc">DartBridge-ZIP</a> im Ordner <code>gehaeuse</code>. PETG ist besser als PLA, weil die Tasten federn müssen.</p>
 <nav class="pn"><a class="pv" href="#oberflaeche"><small>Zurück</small>Weboberfläche</a><a class="nx" href="#anzeige"><small>Weiter</small>Board und Anzeige</a></nav>
@@ -277,13 +288,28 @@
 <section class="ch" id="anzeige">
 <h1>Board und Anzeige</h1>
 <p class="lead">Aussehen und Farben des gezeichneten Boards kannst du anpassen.</p>
-<h2 id="design">Design und Zahlenring</h2>
+<h2 id="design">Board-Design</h2>
 <div class="two"><div><p>Klicke am Board auf das Symbol mit der <b>Farbpalette</b>. Dort wählst du:</p>
-<ul><li><b>Board:</b> Light oder Dark</li><li><b>Zahlenring:</b> eine der Farben oder ganz rechts eine eigene</li>
+<ul><li><b>Board:</b> eine von neun Vorlagen</li><li><b>Zahlenring:</b> eine der Farben oder mit dem Plus eine eigene. Mit <b>Zahlen in anderer Farbe</b> stellst du Ring und Zahlen getrennt ein. Hier wählst du auch die Schrift der Zahlen.</li>
+<li><b>Farben der Felder:</b> Rand, helle und dunkle Felder, Rot, Grün und Draht</li><li><b>Texte und Logo:</b> was im schwarzen Ring steht, jeder Text mit eigener Schrift</li>
 <li><b>Statusanzeige:</b> wie DartBridge seinen Zustand zeigt. Als Ring, über die Farbe des Zahlenrings, als Glow hinter dem Board, als Zahlenring mit Glow oder gar nicht.</li>
 <li><b>Blinken:</b> Blinken, Pulsieren oder Radar</li><li><b>Stärke:</b> wie breit oder kräftig die Statusanzeige ist</li></ul>
-<p>Die Einstellungen gelten für den Browser, in dem du sie machst.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/board-menue-de.webp target=_blank><img src="../anleitung-bilder/board-menue-de.webp" width="502" height="812" alt="Das Menü am Board" loading="lazy"></a><figcaption>Das Menü am Board</figcaption></figure></div>
+<p>Das Design gilt für alle Geräte. Dial und Stick übernehmen die Farben, aber keine Texte, Logos und Schriftarten. Die Statusanzeige gilt nur für den Browser, in dem du sie einstellst.</p></div>
+<figure class="shot"><a href=../anleitung-bilder/board-menue-de.webp target=_blank><img src="../anleitung-bilder/board-menue-de.webp" width="582" height="1608" alt="Das Menü am Board" loading="lazy"></a><figcaption>Das Menü am Board</figcaption></figure></div>
+<h3 id="stile">Eigene Stile</h3>
+<p>Hast du etwas geändert, klicke auf <b>Als neuen Stil speichern</b> und gib einen Namen ein. Der Stil steht dann mit Vorschaubild ganz oben. Ein grüner Punkt zeigt, dass es dein eigener ist. Bis zu 12 Stile sind möglich.</p>
+<ul><li>Einen eigenen Stil kannst du überschreiben, umbenennen, kopieren und löschen. Ein Klick darauf stellt alles wieder her: Farben, Texte, Schriften und Logos.</li>
+<li>Eine Vorlage ändert nur die Farben. Du kannst sie kopieren und bis auf Light und Dark auch löschen.</li>
+<li>Gelöschte Vorlagen holst du mit <b>wiederherstellen</b> alle zurück. Deine eigenen Stile bleiben dabei erhalten.</li></ul>
+<p>Mit <b>Neues Fenster</b> öffnest du den Board-Designer mit großem Board.</p>
+<h3 id="logo">Eigenes Logo</h3>
+<p>Stelle unter <b>Texte und Logo</b> einen Platz auf <b>Logo</b> und klicke auf <b>Eigenes Logo importieren</b>. Im Editor entfernst du den Hintergrund, schneidest das Bild zu, radierst oder drehst es. Danach passt du Größe, Drehung und Lage an.</p>
+<h2 id="stylus">Dein Design in Autodarts</h2>
+<p>Mit der Browser-Erweiterung <b>Stylus</b> siehst du dein Design auch auf dem gezeichneten Board bei Autodarts.</p>
+<ol class="steps"><li>Klicke auf die Farbpalette und öffne <b>In Autodarts verwenden</b>.</li><li>Hole dir Stylus über den ersten Knopf. Der Link passt zu deinem Browser.</li>
+<li>Klicke auf <b>Stil installieren</b> und bestätige in Stylus.</li><li>Lade Autodarts neu. Dort muss das gezeichnete Board zu sehen sein, nicht die Kamera.</li></ol>
+<p>Fast alle Werte kannst du auch in Stylus ändern. Das wirkt dann nur bei Autodarts. Das Logo-Bild tauschst du in DartBridge.</p>
+<p class="note">Der Stil ändert nur das Aussehen in deinem Browser. Er ist nicht von Autodarts, du nutzt ihn auf eigene Verantwortung.</p>
 <h2 id="display-anzeige">Statusanzeige auf Stick und Dial</h2>
 <p>Für das Display stellst du die Statusanzeige unter <b>System</b> ein, unabhängig vom Browser.</p>
 <div class="dev"><figure class="round"><img src="../anleitung-bilder/dial-start-de.webp" width="480" height="480" alt="Ring am Rand" loading="lazy"><figcaption>Ring am Rand</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-glow-de.webp" width="480" height="480" alt="Zahlenring + Glow" loading="lazy"><figcaption>Zahlenring + Glow</figcaption></figure><figure class="round"><img src="../anleitung-bilder/dial-dunkel-de.webp" width="480" height="480" alt="Dunkel mit blauem Zahlenring" loading="lazy"><figcaption>Dunkel mit blauem Zahlenring</figcaption></figure></div>
@@ -302,7 +328,7 @@
 <li>Gibt es eine neue Version, siehst du, was sich geändert hat.</li>
 <li>Auf <b>Herunterladen und einspielen</b> klicken und das Fenster offen lassen, bis DartBridge wieder läuft. Stick und Dial dabei nicht abziehen.</li></ol>
 <p>Nur dein Browser braucht dafür Internet, nicht der Stick oder das Dial.</p></div>
-<figure class="shot"><a href=../anleitung-bilder/update-de.webp target=_blank><img src="../anleitung-bilder/update-de.webp" width="960" height="1580" alt="Das Update-Fenster" loading="lazy"></a><figcaption>Das Update-Fenster</figcaption></figure></div>
+<figure class="shot"><a href=../anleitung-bilder/update-de.webp target=_blank><img src="../anleitung-bilder/update-de.webp" width="960" height="1744" alt="Das Update-Fenster" loading="lazy"></a><figcaption>Das Update-Fenster</figcaption></figure></div>
 <h2 id="automatisch">Automatische Updates am Computer</h2>
 <p>Am Computer sucht DartBridge beim Start nach einer neuen Version und spielt sie von selbst ein. Danach zeigt es dir die Änderungen. Unter <b>System → Automatische Updates</b> kannst du das ausschalten. Stick und Dial aktualisieren sich nicht von allein.</p>
 <h2 id="kanal">Stable oder Beta</h2>
@@ -403,7 +429,7 @@
 <p>DartBridge ist ein unabhängiges Projekt und mit den genannten Herstellern nicht verbunden. Marken gehören ihren jeweiligen Inhabern. Für Apps und Boards gelten weiterhin die Nutzungsbedingungen der jeweiligen Anbieter. Bitte beachte sie, besonders bei gewerblicher Nutzung.</p>
 <nav class="pn"><a class="pv" href="#hilfe"><small>Zurück</small>Hilfe bei Problemen</a></nav>
 </section>
-<footer>Beschreibt die Stable-Version. Stand 25.12.2026, Version 0.54.12 · © Dirk Hartmann</footer>
+<footer>Beschreibt die Stable-Version. Stand 26.12.2026, Version 0.57.0 · © Dirk Hartmann</footer>
 </main></div>
 <script src="../anleitung-bilder/seite.js"></script>
 </body>
